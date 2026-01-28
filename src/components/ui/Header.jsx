@@ -1,0 +1,18 @@
+import React from 'react'
+
+function Header() {
+  return (
+    // <div className='flex justify-between p-4 bg-[#38E5A6]'>
+    <div className='flex justify-between p-4 bg-[#1A4C3A] border-b'>
+        <h1 className='text-white'>Creatorum</h1>
+        <button>
+            <svg width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1.75 11.75H31.75M1.75 1.75H31.75M1.75 21.75H31.75" stroke="#F9FBFA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg> 
+        
+        </button>
+    </div>
+  )
+}
+
+export default Header
