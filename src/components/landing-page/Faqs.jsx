@@ -27,7 +27,8 @@ function Faqs() {
 
       <div className='space-y-2'>{faqs?.map(faq => 
         <div key={faq.question} className=''>
-          <div className='flex justify-between gap-1.5 p-4 rounded-sm bg-[#38E5A61A]'>
+          {/* <div className='flex justify-between gap-1.5 py-4 px-12 rounded-sm bg-[#38E5A61A]'> */}
+          <div className='flex justify-between gap-1.5 py-4 px-5 rounded-sm bg-[#38E5A61A]'>
             <p>{faq.question}</p>
 
             <button onClick={(e) => handleFaqDropdown(e, faq)}>

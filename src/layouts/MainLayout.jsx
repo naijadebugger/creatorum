@@ -21,7 +21,7 @@ function MainLayout() {
       {/* <main className='w-full'> */}
       <Outlet />
       {/* </main> */}
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }

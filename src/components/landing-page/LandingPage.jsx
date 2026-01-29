@@ -6,7 +6,7 @@ import ClarityOverGuesswork from '../../assets/landing-page/clarity-over-guesswo
 import SustainableGrowth from '../../assets/landing-page/sustainable-growth.png'
 import FairMonetization from '../../assets/landing-page/fair-monetization.png'
 import Faqs from './Faqs'
-// import  from /..
+import StackedCarousel from '../ui/StackedCarousel'
 
 function LandingPage() {
 
@@ -64,7 +64,6 @@ function LandingPage() {
                         <p className='font-normal'>Track performance across platforms in one place, See what’s working, what’s not, and why?</p>
                     </div>
                     <img src={UnifiedAnalytics} alt="" />
-                    {/* <img src={BuiltIinMonetization} alt="" /> */}
                 </div>
 
                 <div className='flex bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4'>
@@ -86,7 +85,7 @@ function LandingPage() {
             </div>
         </section>
 
-        <section className='grid place-items-center gap-y-5'>
+        <section className='grid place-items-center gap-y-5 '>
             <p className='font-bold text-[#2C2C2C] text-xl'>Designed to work in your favor</p>
 
             {/* <div className='bg-[#F9FBFAE5] grid place-items-center rounded-3xl p-4'> */}
@@ -121,14 +120,14 @@ function LandingPage() {
             </div>
         </section>
 
-        <section className='grid place-items-center gap-y-5'>
+        <section className='grid place-items-center gap-y-5 '>
             <p className='text-[#2C2C2C] font-bold text-lg'>Built with Creators</p>
 
             <p className='text-[#000000] font-normal'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
 
-            <div>
-                Screen record of prototype.................................................................................
-            </div>
+            {/* Screen record of prototype */}
+            <StackedCarousel  />
+
         </section>
 
         <Faqs />
