@@ -15,7 +15,7 @@ function MainLayout() {
       
   return (
     <div className="flex w-full flex-col min-h-screen">
-      <Header />
+      {/* <Header /> */}
       {/* <Navbar /> */}
       {/* {isSearching && <SearchOverlay />}       */}
       {/* <main className='w-full'> */}

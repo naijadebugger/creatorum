@@ -22,7 +22,7 @@ function Faqs() {
   }
 
   return (
-    <section className='grid place-items-center gap-y-5'>
+    <>
       <p className='font-bold texts-lg'>FAQ</p>
 
       <div className='space-y-2'>{faqs?.map(faq => 
@@ -40,7 +40,7 @@ function Faqs() {
         </div>
       )}</div>
 
-    </section>
+    </>
   )
 }
 

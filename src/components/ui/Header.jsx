@@ -4,7 +4,8 @@ function Header() {
   return (
     // <div className='flex justify-between p-4 bg-[#38E5A6]'>
     // <div className='flex justify-between p-4 bg-[#1A4C3A] border-b'>
-    <div className='flex justify-between p-4 bg-[#1A4C3A] border-b w-full'>
+    // <div className='flex justify-between p-4 bg-[#1A4C3A] border-b w-full'>
+    <div className='flex justify-between p-4 border-b-[#F9FBFA] w-full'>
         <h1 className='text-white'>Creatorum</h1>
         <button>
             <svg width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
