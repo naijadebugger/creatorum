@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
 const items = [
-  { id: 1, img: 'crib.jpg', label: 'Crib' },
-  { id: 2, img: 'lamp.jpg', label: 'Lamp' },
-  { id: 3, img: 'lotion.jpg', label: 'Skincare' },
+  { id: 1, img: '#.jpg', label: '#' },
+  { id: 2, img: '#.jpg', label: '#' },
+  { id: 3, img: '#.jpg', label: '#' },
 ];
 
 export default function StackedCarousel() {

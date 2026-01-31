@@ -1,4 +1,8 @@
 import React from 'react'
+import Overview from '../../assets/landing-page/overview.png'
+import YourContentPerformance from '../../assets/landing-page/your-content-performance.png'
+import WeeklyMagazineSignup from '../../assets/landing-page/weekly-magazine-signup.png'
+
 import UnifiedAnalytics from '../../assets/landing-page/unified-analytics.png'
 import BuiltIinMonetization from '../../assets/landing-page/built-in-monetization.png'
 import PerformanceBasedCollaboration from '../../assets/landing-page/performance-based-collaboration.png'
@@ -8,6 +12,7 @@ import FairMonetization from '../../assets/landing-page/fair-monetization.png'
 import Faqs from './Faqs'
 import StackedCarousel from '../ui/StackedCarousel'
 import Header from '../ui/Header'
+import Footer from '../ui/Footer'
 
 function LandingPage() {
 
@@ -19,10 +24,20 @@ function LandingPage() {
         console.log("user wants to view more")
     }
 
+    const handleJoinTheWaitlist = () => {
+        console.log("user wants to join the waitlist")
+    }
+
     // from a darker shade of green to a lighter
     // const primaryGradientSectionStyle = 'p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5 h-screen'
     // const primaryGradientSectionStyle = 'p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5'
-    const primaryGradientSectionStyle = 'px-4 py-12 space-y-10 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'
+    const primaryGradientSectionStyle = 'px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'
+
+    // the css fanned stack implementation
+    const fannedStackImages = [
+        {title: 'yourContentPerformance', src: YourContentPerformance},  {title: 'overview', src: Overview},  {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
+    ]
+
 
   return (
     // <div>LandingPage</div>
@@ -32,26 +47,58 @@ function LandingPage() {
     // <div className='p-4 bg-linear-to-tr from-[#38E5A6] to-[#1A4C3A] -[#38E5A6] grid place-items-center gap-y-7'>
     // <div className='p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-7'>
     // <div className='p-4 grid place-items-center gap-y-7'>
-    <div className='grid place-items-center'>
+    // <div className=' grid place-items-center'>
+    <div className=' '>
+    
     {/* <div className='p-4 grid place-items-center gap-y-7'> */}
         {/* <Header  /> */}
         {/* i'll probably move this <section> to be a component */}
-       <section className={primaryGradientSectionStyle}>
-            <Header  />
+       <section className={`${primaryGradientSectionStyle} ' ` }>
+            <Header />
 
-            {/* <div className='relative'> */}
             <div className='relative'>
-                <h1 className='text-xl text-[#F9FBFA] font-semibold text-center'>The operating system for modern creators</h1>
+                <h1 className='text-3xl text-[#F9FBFA] font-semibold text-center'>The operating system for modern creators</h1>
                 {/* <div className='absolute top-0 right-0 w-[200px] p-8 bur'>Circle</div> */}
                 <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
             <div className='relative'>
-                <p className='text-[#F9FBFA] font-normal'>Creatorum brings analytics, monetization,  and brand collaborations into one focused platform built for creators, brands and sellers.</p>
-                {/* <div className='absolute'>Circle</div> */}
+                <p className='text-xl text-[#F9FBFA] font-normal text-center'>Creatorum brings analytics, monetization,  and brand collaborations into one focused platform built for creators, brands and sellers.</p>
                 <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
-
             </div>
+
+        <div className='flex relative h-[500px]'>
+            {/* {fannedStackImages?.map(image => 
+                <figure key={image.title} className='absolute'>
+                    <img src={image.src} alt="" className=''/>
+                </figure>
+
+            )} */}
+            <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-45 h-90 z-20'>
+                <img src={Overview} alt={'Overview'} className='w-full'/>
+            </figure>
+            <figure className='absolute bottom-0 left-5  rounded-lg overflow-hidden w-45 h-100 z-10'>
+                <img src={WeeklyMagazineSignup} alt={'WeeklyMagazineSignup'} className='w-full'/>
+            </figure>
+            <figure className='absolute bottom-0 left-1/2 transform -translate-x-1/2  rounded-lg overflow-hidden w-45 h-fit  z-30'>
+                <img src={YourContentPerformance} alt={'YourContentPerformance'} className='w-full'/>
+            </figure>
+        </div>
+
+        {/* <div className='relative w-full h-[500px]'> 
+            {fannedStackImages?.map((image, index) => (
+                <figure 
+                    key={image.title} 
+                    className='absolute transition-transform duration-300'
+                    style={{ 
+                        zIndex: index, 
+                        transform: `rotate(${index * 5}deg) translateX(${index * 10}px)` 
+                    }}
+                >
+                    <img src={image.src} alt={image.title} className='w-64 shadow-xl'/>
+                </figure>
+            ))}
+        </div> */}
 
 
 
@@ -129,7 +176,7 @@ function LandingPage() {
             </div>
         </section>
 
-        <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'>
+        <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)]'>
             <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work in your favor</p>
 
             {/* <div className='bg-[#F9FBFAE5] grid place-items-center rounded-3xl p-4'> */}
@@ -172,14 +219,29 @@ function LandingPage() {
 
             <p className='text-[#000000] font-normal'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
 
-            {/* Screen record of prototype */}
             <StackedCarousel  />
 
         </section>
 
         <section className='px-4 py-12 grid place-items-center gap-y-5 p-4'>
-            <Faqs />
+            <div className='grid place-items-center gap-y-10'>
+                <Faqs />
+                <p>So what are you waiting for?</p>
+
+                {/* add the button shadow */}
+                <button 
+                    onClick={handleJoinTheWaitlist}
+                    className='bg-[#2C2C2C] px-15 py-2 text-[#F9FBFA] rounded-3xl'
+                >Join the Waitlist!</button>
+            </div>
+
         </section>
+
+        <div className=''>
+            <Footer />
+        </div>
+
+        
         
     </div>
 
