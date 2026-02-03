@@ -17,7 +17,7 @@ import Footer from '../ui/Footer.js'
 // import ScrollLinked from '../ui/ScrollLinked.js'
 import AnimatedFeatureCard from '../features/AnimatedFeatureCard.js'
 
-
+// Use the snap-always utility together with the snap-mandatory utility to force a snap container to always stop on an element before the user can continue scrolling to the next item:
 
 function LandingPage() {
 
@@ -54,9 +54,16 @@ function LandingPage() {
     }
 
     const fannedStackImages = [
-        {title: 'yourContentPerformance', src: YourContentPerformance},  {title: 'overview', src: Overview},  {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
+        {title: 'yourContentPerformance', src: YourContentPerformance},
+        {title: 'overview', src: Overview},
+        {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
     ]
-    const primaryGradientSectionStyle = 'px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'
+    const primaryGradientSectionStyle = ' px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
+
+    // const primaryGradientSectionStyle = ' px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth'
+    
+
+    // h-screen overflow-y-scroll snap-y snap-mandatory
 
     // from a darker shade of green to a lighter
     // const primaryGradientSectionStyle = 'p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5 h-screen'
@@ -89,15 +96,16 @@ function LandingPage() {
     // <div className='p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-7'>
     // <div className='p-4 grid place-items-center gap-y-7'>
     // <div className=' grid place-items-center'>
-    <div className=' '>
+    <div className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
     
     {/* <div className='p-4 grid place-items-center gap-y-7'> */}
         {/* <Header  /> */}
         {/* i'll probably move this <section> to be a component */}
 
         {/* <ScrollLinked /> */}
-       <section className={`${primaryGradientSectionStyle} ' ` }>
-            <Header isScrolled={isScrolled} />
+       <section className={`${primaryGradientSectionStyle}` }>
+            {/* <div className='snap-center snap-always min-h-screen'> */}
+                <Header isScrolled={isScrolled} />
 
             <div className='relative'>
                 <h1 className='text-3xl text-[#F9FBFA] font-semibold text-center'>Creatorum turns creators into distribution channels — and audiences into income.</h1>
@@ -110,52 +118,19 @@ function LandingPage() {
                 <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
-        <div className='flex relative h-[500px]'>
-            {/* {fannedStackImages?.map(image => 
-                <figure key={image.title} className='absolute'>
-                    <img src={image.src} alt="" className=''/>
+            <div className='flex relative h-[500px]'>
+                <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-45 h-90 z-20'>
+                    <img src={Overview} alt={'Overview'} className='w-full'/>
                 </figure>
-
-            )} */}
-            <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-45 h-90 z-20'>
-                <img src={Overview} alt={'Overview'} className='w-full'/>
-            </figure>
-            <figure className='absolute bottom-0 left-5  rounded-lg overflow-hidden w-45 h-100 z-10'>
-                <img src={WeeklyMagazineSignup} alt={'WeeklyMagazineSignup'} className='w-full'/>
-            </figure>
-            <figure className='absolute bottom-0 left-1/2 transform -translate-x-1/2  rounded-lg overflow-hidden w-45 h-fit  z-30'>
-                <img src={YourContentPerformance} alt={'YourContentPerformance'} className='w-full'/>
-            </figure>
-        </div>
-
-        {/* <div className='relative w-full h-[500px]'> 
-            {fannedStackImages?.map((image, index) => (
-                <figure 
-                    key={image.title} 
-                    className='absolute transition-transform duration-300'
-                    style={{ 
-                        zIndex: index, 
-                        transform: `rotate(${index * 5}deg) translateX(${index * 10}px)` 
-                    }}
-                >
-                    <img src={image.src} alt={image.title} className='w-64 shadow-xl'/>
+                <figure className='absolute bottom-0 left-5  rounded-lg overflow-hidden w-45 h-100 z-10'>
+                    <img src={WeeklyMagazineSignup} alt={'WeeklyMagazineSignup'} className='w-full'/>
                 </figure>
-            ))}
-        </div> */}
+                <figure className='absolute bottom-0 left-1/2 transform -translate-x-1/2  rounded-lg overflow-hidden w-45 h-fit  z-30'>
+                    <img src={YourContentPerformance} alt={'YourContentPerformance'} className='w-full'/>
+                </figure>
+            </div>
 
-
-
-
-            {/* i may use a Link instead of  a button for this */}
-            {/* <button onClick={(e) => handleJoinWaitlist()} className='bg-black text-white'> */}
-            {/* <button 
-                onClick={(e) => handleJoinWaitlist()} 
-                className='bg-black text-[#F9FBFA] py-2 px-6 rounded-3xl font-semibold'
-            >
-                Join the Waitlist!
-            </button> */}
-
-              <button 
+            <button 
                 onClick={handleJoinWaitlist} 
                 className='bg-[#1A1A1A] text-[#F9FBFA] py-4 px-10 rounded-full font-bold shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform'
             >
@@ -181,7 +156,8 @@ function LandingPage() {
    {/* <div className='bg-linear-to-b from-[#38E5A6] to-[#38E5A6] w-full h-4' /> */}
 
        <section className={primaryGradientSectionStyle}>
-            <div className='relative'>
+            {/* <div className='snap-center snap-always min-h-screen'> */}
+                <div className='relative'>
 
                 <p className='text-xl text-[#F9FBFA] font-bold'>Everything you need in one place</p>
                 <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
@@ -189,44 +165,6 @@ function LandingPage() {
             </div>
 
             <div className='space-y-8 relative bg-red'>
-                {/* <motion.div 
-                    className='flex items-center bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4 '
-                    // initial={{ opacity: 0 }}
-                    // whileInView={{ opacity: 3 }}
-                    // initial="hidden"
-                    // whileInView="visible"
-                    // viewport={{ once: true }}
-
-
-                    // id="scroll-indicator"
-                    // style={{
-                    //     scaleX: scrollYProgress,
-                    //     position: "fixed",
-                    //     top: 0,
-                    //     bottom:0,
-                    //     // left: 0,
-                    //     // right: 0,
-                    //     height: 10,
-                    //     originY: 0,
-                    //     backgroundColor: "#ff0088",
-                    // }}
-                                        
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, ease: "easeOut" }}
-                    // viewport={{ once: true }} // When this element enters the viewport the first time, play the animation, then never reset it again, even if it leaves and re-enters
-                    viewport={{ once: false }} 
-                >
-                    <div className='space-y-2'>
-                        <p className='text-lg font-semibold'></p>
-                        <p className='font-normal'></p>
-                    </div>
-                    <img src={} alt="" />
-
-                    <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
-
-                </motion.div> */}
-
                 <AnimatedFeatureCard 
                     title={'Unified Analytics'}
                     description={'Track performance across platforms in one place, See what’s working, what’s not, and why?'}
@@ -252,8 +190,9 @@ function LandingPage() {
             </div>
         </section>
 
-        <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)]'>
-            <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work in your favor</p>
+        <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] snap-center snap-always'>
+            {/* <div className='snap-center snap-always min-h-screen'> */}
+                <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work in your favor</p>
 
             {/* <div className='bg-[#F9FBFAE5] grid place-items-center rounded-3xl p-4'> */}
             {/* <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border-gray-600 border'> */}
@@ -290,7 +229,7 @@ function LandingPage() {
             </div>
         </section>
 
-        <section className='px-4 py-12 bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'>
+        <section className='px-4 py-12 bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'>
             <p className='text-[#2C2C2C] font-bold text-lg'>Built with Creators</p>
 
             <p className='text-[#000000] font-normal'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
@@ -299,7 +238,7 @@ function LandingPage() {
 
         </section>
 
-        <section className='px-4 py-12 grid place-items-center gap-y-5 p-4'>
+        <section className='px-4 py-12 grid place-items-center gap-y-5 p-4 snap-center snap-always'>
             <div className='grid place-items-center gap-y-10'>
                 <Faqs />
                 <p>So what are you waiting for?</p>
