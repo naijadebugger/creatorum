@@ -5,8 +5,8 @@ import PerformanceBasedCollaboration from '../../assets/landing-page/performance
 import ClarityOverGuesswork from '../../assets/landing-page/clarity-over-guesswork.png';
 import SustainableGrowth from '../../assets/landing-page/sustainable-growth.png';
 import FairMonetization from '../../assets/landing-page/fair-monetization.png';
-import Faqs from './Faqs';
-import StackedCarousel from '../ui/StackedCarousel';
+import Faqs from './Faqs.js';
+import StackedCarousel from '../ui/StackedCarousel.js';
 
 function LandingPage() {
   const handleJoinWaitlist = () => console.log("user wants to join waitlist");
@@ -14,7 +14,6 @@ function LandingPage() {
   return (
     <div className="bg-[#F9FBFA] font-sans overflow-x-hidden">
       
-      {/* --- HERO SECTION --- */}
       <section className="bg-[#10b981] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#38E5A6] via-[#10b981] to-[#059669] px-6 pt-16 pb-12 text-center">
         <h1 className="text-3xl text-white font-bold leading-tight mb-4 px-2">
           The operating system for modern creators
@@ -23,7 +22,6 @@ function LandingPage() {
           Creatorum brings analytics, monetization, and brand collaborations into one focused platform built for creators, brands and sellers.
         </p>
 
-        {/* Layered Images from Screenshot 114 */}
         <div className="relative h-72 w-full max-w-sm mx-auto mb-12">
           <img src={UnifiedAnalytics} className="absolute left-0 bottom-4 w-32 -rotate-6 rounded-2xl shadow-xl border border-white/20 z-10" alt="" />
           <img src={BuiltIinMonetization} className="absolute right-0 bottom-8 w-32 rotate-6 rounded-2xl shadow-xl border border-white/20 z-10" alt="" />

@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { motion, useScroll } from "motion/react"
 import Overview from '../../assets/landing-page/overview.png'
 import YourContentPerformance from '../../assets/landing-page/your-content-performance.png'
 import WeeklyMagazineSignup from '../../assets/landing-page/weekly-magazine-signup.png'
@@ -9,34 +10,74 @@ import PerformanceBasedCollaboration from '../../assets/landing-page/performance
 import ClarityOverGuesswork from '../../assets/landing-page/clarity-over-guesswork.png'
 import SustainableGrowth from '../../assets/landing-page/sustainable-growth.png'
 import FairMonetization from '../../assets/landing-page/fair-monetization.png'
-import Faqs from './Faqs'
-import StackedCarousel from '../ui/StackedCarousel'
-import Header from '../ui/Header'
-import Footer from '../ui/Footer'
+import Faqs from './Faqs.js'
+import StackedCarousel from '../ui/StackedCarousel.js'
+import Header from '../ui/Header.js'
+import Footer from '../ui/Footer.js'
+// import ScrollLinked from '../ui/ScrollLinked.js'
+import AnimatedFeatureCard from '../features/AnimatedFeatureCard.js'
+
+
 
 function LandingPage() {
 
-    const handleJoinWaitlist = (e) =>{
+
+    const [isScrolled, setIsScrolled] = useState(false);
+    const sectionRef = useRef(null);
+
+    const { scrollYProgress } = useScroll()
+    
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsScrolled(!entry?.isIntersecting)
+            }, {threshold: 0.1}
+        )
+
+        if(sectionRef.current){
+            observer.observe(sectionRef.current)
+        }
+
+        return () => observer.disconnect();
+    }, [])
+
+    const handleJoinWaitlist = (e: React.MouseEvent<HTMLButtonElement>): void => {
         console.log("user wants to join waitlist")
     }
 
-    const handleViewMore = () => {
+    const handleViewMore = (): void => {
         console.log("user wants to view more")
     }
 
-    const handleJoinTheWaitlist = () => {
+    const handleJoinTheWaitlist = (): void => {
         console.log("user wants to join the waitlist")
     }
+
+    const fannedStackImages = [
+        {title: 'yourContentPerformance', src: YourContentPerformance},  {title: 'overview', src: Overview},  {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
+    ]
+    const primaryGradientSectionStyle = 'px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'
 
     // from a darker shade of green to a lighter
     // const primaryGradientSectionStyle = 'p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5 h-screen'
     // const primaryGradientSectionStyle = 'p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-5'
-    const primaryGradientSectionStyle = 'px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen'
 
     // the css fanned stack implementation
-    const fannedStackImages = [
-        {title: 'yourContentPerformance', src: YourContentPerformance},  {title: 'overview', src: Overview},  {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
-    ]
+
+    const fadeUp = {
+    hidden: {
+        opacity: 0,
+        y: 40,
+    },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+        duration: 0.6,
+        ease: "easeOut",
+        },
+    },
+    }
 
 
   return (
@@ -53,17 +94,19 @@ function LandingPage() {
     {/* <div className='p-4 grid place-items-center gap-y-7'> */}
         {/* <Header  /> */}
         {/* i'll probably move this <section> to be a component */}
+
+        {/* <ScrollLinked /> */}
        <section className={`${primaryGradientSectionStyle} ' ` }>
-            <Header />
+            <Header isScrolled={isScrolled} />
 
             <div className='relative'>
-                <h1 className='text-3xl text-[#F9FBFA] font-semibold text-center'>The operating system for modern creators</h1>
+                <h1 className='text-3xl text-[#F9FBFA] font-semibold text-center'>Creatorum turns creators into distribution channels — and audiences into income.</h1>
                 {/* <div className='absolute top-0 right-0 w-[200px] p-8 bur'>Circle</div> */}
                 <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
-            <div className='relative'>
-                <p className='text-xl text-[#F9FBFA] font-normal text-center'>Creatorum brings analytics, monetization,  and brand collaborations into one focused platform built for creators, brands and sellers.</p>
+            <div className='relative grid place-items-center'>
+                <p className='text-2xl text-[#F9FBFA] font-normal text-center'>Creatorum is a creator-centric platform that helps you monetize your content, resell products, access brand deals, and understand your performance — all from one platform.</p>
                 <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
@@ -145,33 +188,66 @@ function LandingPage() {
 
             </div>
 
-            <div className='space-y-8 relative'>
-                <div className='flex bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4 '>
-                    <div>
-                        <p className='text-lg font-semibold'>Unified Analytics</p>
-                        <p className='font-normal'>Track performance across platforms in one place, See what’s working, what’s not, and why?</p>
+            <div className='space-y-8 relative bg-red'>
+                {/* <motion.div 
+                    className='flex items-center bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4 '
+                    // initial={{ opacity: 0 }}
+                    // whileInView={{ opacity: 3 }}
+                    // initial="hidden"
+                    // whileInView="visible"
+                    // viewport={{ once: true }}
+
+
+                    // id="scroll-indicator"
+                    // style={{
+                    //     scaleX: scrollYProgress,
+                    //     position: "fixed",
+                    //     top: 0,
+                    //     bottom:0,
+                    //     // left: 0,
+                    //     // right: 0,
+                    //     height: 10,
+                    //     originY: 0,
+                    //     backgroundColor: "#ff0088",
+                    // }}
+                                        
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, ease: "easeOut" }}
+                    // viewport={{ once: true }} // When this element enters the viewport the first time, play the animation, then never reset it again, even if it leaves and re-enters
+                    viewport={{ once: false }} 
+                >
+                    <div className='space-y-2'>
+                        <p className='text-lg font-semibold'></p>
+                        <p className='font-normal'></p>
                     </div>
-                    <img src={UnifiedAnalytics} alt="" />
+                    <img src={} alt="" />
 
-                <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
+                    <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
 
-                </div>
+                </motion.div> */}
 
-                <div className='flex bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4'>
-                    <img src={BuiltIinMonetization} alt="" />
-                    <div>
-                        <p className='text-lg font-semibold'>Built in Monetization</p>
-                        <p className='font-normal'>Run storefronts, resell products, and manage brand deals without juggling tools.</p>
-                    </div>
-                </div>
+                <AnimatedFeatureCard 
+                    title={'Unified Analytics'}
+                    description={'Track performance across platforms in one place, See what’s working, what’s not, and why?'}
+                    imageSrc={UnifiedAnalytics}
+                    imageAlt={''}
+                />
+                
 
-                <div className='flex bg-[#1A4C3A] text-[#FFFFFF] rounded-3xl p-4'>
-                    <img src={PerformanceBasedCollaboration} alt="" />
-                    <div>
-                        <p className='text-lg font-semibold'>Performance-Based Collaboration</p>
-                        <p className='font-normal'>Creators, brands and sellers work together using real data, not surface metrics.</p>
-                    </div>
-                </div>
+                <AnimatedFeatureCard 
+                    title={'Built in Monetization'}
+                    description={'Run storefronts, resell products, and manage brand deals without juggling tools.'}
+                    imageSrc={BuiltIinMonetization}
+                    imageAlt={''}
+                />
+
+                <AnimatedFeatureCard 
+                    title={'Performance-Based Collaboration'}
+                    description={'Creators, brands and sellers work together using real data, not surface metrics.'}
+                    imageSrc={PerformanceBasedCollaboration}
+                    imageAlt={''}
+                />
 
             </div>
         </section>

@@ -1,0 +1,2 @@
+The src/vite-env.d.ts file is a TypeScript declaration file used in Vite projects to provide TypeScript IntelliSense and type definitions for environment variables and other client-side environment shims. It is typically auto-generated when you create a new Vite project with TypeScript.
+
