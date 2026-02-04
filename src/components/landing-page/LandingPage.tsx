@@ -19,6 +19,46 @@ import AnimatedFeatureCard from '../features/AnimatedFeatureCard.js'
 
 // Use the snap-always utility together with the snap-mandatory utility to force a snap container to always stop on an element before the user can continue scrolling to the next item:
 
+
+// import React, { useRef } from 'react';
+
+// function App() {
+//   // 1. Create a ref for the bottom element
+//   const faqRef = useRef(null);
+
+//   // 2. Function to scroll to the top
+//   const scrollToTop = () => {
+//     window.scrollTo({ top: 0, behavior: 'smooth' });
+//   };
+
+//   // 3. Function to scroll to the bottom (FAQ)
+//   const scrollToBottom = () => {
+//     faqRef.current?.scrollIntoView({ behavior: 'smooth' });
+//   };
+
+//   return (
+//     <div>
+//       <nav style={{ position: 'fixed', top: 0 }}>
+//         <button onClick={scrollToTop}>Home</button>
+//         <button onClick={scrollToBottom}>FAQ</button>
+//       </nav>
+
+//       <div style={{ height: '150vh', marginTop: '50px' }}>
+//         <h1>Main Content</h1>
+//         <p>Scroll down...</p>
+//       </div>
+
+//       {/* 4. Assign the ref to the FAQ section */}
+//       <div ref={faqRef} style={{ height: '50vh', background: '#f0f0f0' }}>
+//         <h2>FAQ Section (Bottom)</h2>
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default App;
+
+
 function LandingPage() {
 
 
@@ -26,6 +66,26 @@ function LandingPage() {
     const sectionRef = useRef(null);
 
     const { scrollYProgress } = useScroll()
+
+    // const faqRef = useRef(null);
+    const faqRef = useRef<HTMLDivElement>(null);
+
+    const topRef = useRef<HTMLDivElement>(null); // This is your "anchor"
+
+// const scrollToTop = () => {
+//     // This works even if window.scrollTo doesn't
+//     topRef.current?.scrollIntoView({ behavior: 'smooth' });
+// };
+    // const myRef = useRef<HTMLDivElement>(null);
+    const scrollToTop = () => {
+        // window.scrollTo({ top: 0, behavior: 'smooth' });
+        topRef.current?.scrollIntoView({ behavior: 'smooth' });
+        // window.scrollTo(0,0)
+    };
+
+    const scrollToBottom = () => {
+        faqRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
     
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -106,9 +166,9 @@ function LandingPage() {
         {/* i'll probably move this <section> to be a component */}
 
         {/* <ScrollLinked /> */}
-       <section className={`${primaryGradientSectionStyle} py-15` }>
+       <section className={`${primaryGradientSectionStyle} py-15` } ref={topRef}>
             {/* <div className='snap-center snap-always min-h-screen'> */}
-                <Header isScrolled={isScrolled} />
+                <Header isScrolled={isScrolled} scrollToTop={scrollToTop}  scrollToBottom={scrollToBottom} />
 
             <div className='relative'>
                 <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start'>Creatorum turns creators into distribution channels, and audiences into income.</h1>
@@ -121,7 +181,7 @@ function LandingPage() {
                 <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
-            <div className='flex relative h-[500px]'>
+            <div className='flex relative h-[400px]'>
                 <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-45 h-90 z-20'>
                     <img src={Overview} alt={'Overview'} className='w-full'/>
                 </figure>
@@ -242,7 +302,10 @@ function LandingPage() {
         </section>
 
         {/* <section className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'> */}
-        <section className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'>
+        <section 
+            className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
+            ref={faqRef}
+        >
             <div className='grid place-items-center gap-y-10'>
                 <Faqs />
                 <p>So what are you waiting for?</p>
