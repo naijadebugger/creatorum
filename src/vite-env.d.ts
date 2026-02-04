@@ -10,4 +10,4 @@ declare module '*.jpeg';
 declare module '*.svg';
 declare module '*.webp';
 
-// This tells TYpeScript: “When you see an image import, treat it as a string URL.”
+// This tells TYpeScript: “When you see an image import, treat it as a string URL.” 

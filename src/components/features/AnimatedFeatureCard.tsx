@@ -2,10 +2,10 @@ import React from 'react'
 import { motion, useScroll } from "motion/react"
 
 interface FeatureProps {
-    title: string,
-    description: string,
-    imageSrc: string,
-    imageAlt: string
+  title: string,
+  description: string,
+  imageSrc: string,
+  imageAlt: string
 }
 
 // export default function AnimatedFeatureCard({ children } : { children: React.ReactNode}) {
@@ -40,13 +40,16 @@ export default function AnimatedFeatureCard({ title, description, imageSrc, imag
 
             initial={{
         opacity: 0,
-        y: "35vh",
+        // y: "35vh",
+        // y: "3vh",
+        y: "20vh",
         scale: 0.9,
         filter: "blur(10px)",
       }}
       whileInView={{
         opacity: 1,
         y: 0,
+          // y: "3vh",
         scale: 1,
         filter: "blur(0px)",
       }}

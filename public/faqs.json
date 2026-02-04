@@ -1,22 +1,30 @@
 [
   {
-    "question": "When will Creatorum Launch?",
-    "answer": "......."
+    "question": "What is Creatorum?",
+    "answer": "Creatorum is a creator-centric platform that helps creators monetize their audience, resell products, and collaborate with brands - all from one place."
   },
   {
-    "question": "Who is Creatorum for?",
-    "answer": "................"
+    "question": "Who is Creatorum built for?",
+    "answer": "Creatorum is built primarily for creators at any stage - whether you already have a large audience or you’re still growing one. It also supports brands and product owners looking to work with creators to drive sales and campaigns."
   },
   {
-    "question": "Is Creatorum free?",
-    "answer": "................"
+    "question": "Do I need a large audience to use Creatorum?",
+    "answer": "No. Creatorum is designed so creators can earn even without their own products or a massive audience - through reselling products, brand collaborations, and marketplace opportunities."
   },
   {
-    "question": "Which platforms will be supported?",
-    "answer": "................"
+    "question": "How do creators make money on Creatorum?",
+    "answer": "Creators can earn through storefront sales, reselling products from the marketplace, subscriptions, tips, and brand collaborations."
+  },
+  {
+    "question": "Is Creatorum free to join?",
+    "answer": "Joining the waitlist is free. Pricing details will be announced closer to launch."
+  },
+  {
+    "question": "When will Creatorum launch?",
+    "answer": "Creatorum is currently in development. Early access will be granted to waitlist members first."
   },
   {
     "question": "How do I get early access?",
-    "answer": "................"
+      "answer": "Join the waitlist. Early users will get priority access and early-stage benefits."
   }
 ]

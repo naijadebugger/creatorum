@@ -1,2 +1,27 @@
 The src/vite-env.d.ts file is a TypeScript declaration file used in Vite projects to provide TypeScript IntelliSense and type definitions for environment variables and other client-side environment shims. It is typically auto-generated when you create a new Vite project with TypeScript.
 
+
+the previous FAQs
+
+[
+  {
+    "question": "When will Creatorum Launch?",
+    "answer": "......."
+  },
+  {
+    "question": "Who is Creatorum for?",
+    "answer": "................"
+  },
+  {
+    "question": "Is Creatorum free?",
+    "answer": "................"
+  },
+  {
+    "question": "Which platforms will be supported?",
+    "answer": "................"
+  },
+  {
+    "question": "How do I get early access?",
+    "answer": "................"
+  }
+]

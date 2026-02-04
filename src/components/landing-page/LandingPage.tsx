@@ -58,7 +58,7 @@ function LandingPage() {
         {title: 'overview', src: Overview},
         {title: 'weeklyMagazineSignup', src: WeeklyMagazineSignup}
     ]
-    const primaryGradientSectionStyle = ' px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
+    const primaryGradientSectionStyle = ' px-4 py-20 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
 
     // const primaryGradientSectionStyle = ' px-4 py-25 space-y-10 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth'
     
@@ -96,25 +96,28 @@ function LandingPage() {
     // <div className='p-4 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-7'>
     // <div className='p-4 grid place-items-center gap-y-7'>
     // <div className=' grid place-items-center'>
-    <div className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+
+    // <div className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+    <div className="h-screen overflow-y-scroll snap-y  scroll-smooth">
+
     
     {/* <div className='p-4 grid place-items-center gap-y-7'> */}
         {/* <Header  /> */}
         {/* i'll probably move this <section> to be a component */}
 
         {/* <ScrollLinked /> */}
-       <section className={`${primaryGradientSectionStyle}` }>
+       <section className={`${primaryGradientSectionStyle} py-15` }>
             {/* <div className='snap-center snap-always min-h-screen'> */}
                 <Header isScrolled={isScrolled} />
 
             <div className='relative'>
-                <h1 className='text-3xl text-[#F9FBFA] font-semibold text-center'>Creatorum turns creators into distribution channels — and audiences into income.</h1>
+                <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start'>Creatorum turns creators into distribution channels, and audiences into income.</h1>
                 {/* <div className='absolute top-0 right-0 w-[200px] p-8 bur'>Circle</div> */}
                 <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
             <div className='relative grid place-items-center'>
-                <p className='text-2xl text-[#F9FBFA] font-normal text-center'>Creatorum is a creator-centric platform that helps you monetize your content, resell products, access brand deals, and understand your performance — all from one platform.</p>
+                <p className='text-xl text-[#F9FBFA] font-normal text-start'>Creatorum is a creator-centric platform that helps you monetize your content, resell products, access brand deals, and understand your performance, all from one platform.</p>
                 <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
             </div>
 
@@ -238,7 +241,8 @@ function LandingPage() {
 
         </section>
 
-        <section className='px-4 py-12 grid place-items-center gap-y-5 p-4 snap-center snap-always'>
+        {/* <section className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'> */}
+        <section className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'>
             <div className='grid place-items-center gap-y-10'>
                 <Faqs />
                 <p>So what are you waiting for?</p>
