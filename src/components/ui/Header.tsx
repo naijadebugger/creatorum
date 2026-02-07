@@ -53,7 +53,7 @@ function Header({ scrollToTop, isScrolled, scrollToBottom, handleJoinWaitList }:
                 Home
               </button>
             </Link>
-
+{/* 
             <Link to={'features'} className='w-full'>
               <button
                 onClick={() => setIsBurgerMenuActive(false)}
@@ -61,29 +61,33 @@ function Header({ scrollToTop, isScrolled, scrollToBottom, handleJoinWaitList }:
               >
                 Features
               </button>
-            </Link>
+            </Link> */}
 
-            <Link to={'about-us'} className='w-full'>
+            {/* <Link to={'about-us'} className='w-full'>
               <button
                 onClick={() => setIsBurgerMenuActive(false)}
                 className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
               >
                 About us
               </button>
-            </Link>
+            </Link> */}
 
-            <Link to={''} className='w-full'>
+            {/* <Link to={''} className='w-full'>
               <button 
                 onClick={() => handleMenuItemClick(scrollToBottom)}
                 className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
               >
                 FAQ
               </button>
-            </Link>
+            </Link> */}
 
             <button 
               className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg whitespace-nowrap mt-2 border-t border-gray-200 pt-4 w-full text-left' 
-              onClick={() => handleMenuItemClick(handleJoinWaitList)}
+              // onClick={() => handleMenuItemClick(handleJoinWaitList)}
+              onClick={() => window.open(
+              "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
+              "_blank"
+            )}
             >
               Join Waitlist
             </button>

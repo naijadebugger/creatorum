@@ -198,7 +198,11 @@ function LandingPage() {
 
                 <button 
                     // onClick={handleJoinWaitList} 
-                    onClick={openWaitList}
+                    // onClick={openWaitList}
+                    onClick={() => window.open(
+                    "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
+                    "_blank"
+                )}
                     className='bg-[#1A1A1A] text-[#F9FBFA] py-4 px-15 rounded-full font-bold shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform'
                 >
                     Join the WaitList!
