@@ -22,17 +22,17 @@ function Faqs() {
   }, []);
 
   useEffect(() => {
-    console.log("activeFaqDropdown:", activeFaqDropdown)
+    // console.log("activeFaqDropdown:", activeFaqDropdown)
     
     
   }, [activeFaqDropdown])
    
-  console.log("faqs:", faqs)
+  // console.log("faqs:", faqs)
 // React.MouseEvent<HTMLButtonElement>
   const handleFaqDropdown = (event: React.MouseEventHandler<HTMLButtonElement> , faq: string) => {
     // console.log("FAQ dropdown")
     // console.log("event;", event)
-    console.log("clicked FAQ", faq)
+    // console.log("clicked FAQ", faq)
 
     // console.log("activeFaqDropdown:", activeFaqDropdown)
 // 
