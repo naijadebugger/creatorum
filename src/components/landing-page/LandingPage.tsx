@@ -169,20 +169,13 @@ function LandingPage() {
   return (
 
     <>
-        {/* <Header isScrolled={isScrolled} scrollToTop={scrollToTop}  scrollToBottom={scrollToBottom}  handleJoinWaitList={handleJoinWaitList} /> */}
         <Header isScrolled={isScrolled} scrollToTop={scrollToTop}  scrollToBottom={scrollToBottom}  handleJoinWaitList={openWaitList} />
-        <div className="relative h-screen overflow-y-scroll snap-y  scroll-smooth w-full">
-
+        <div className="relative h-screen overflow-y-scroll overflow-x-hidden snap-y  scroll-smooth w-full">
         
             {/* i'll probably move this <section> to be a component */}
-
-         <section className={`${primaryGradientSectionStyle} py-15` } ref={topRef}>
-                {/* <div className='snap-center snap-always min-h-screen'> */}
-                    {/* <Header isScrolled={isScrolled} scrollToTop={scrollToTop}  scrollToBottom={scrollToBottom}  handleJoinWaitList={handleJoinWaitList}/> */}
-
+         <section className={`${primaryGradientSectionStyle} py-10` } ref={topRef}>
                 <div className='relative'>
                     <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start'>The Operating System For Modern Creators.</h1>
-                    {/* <div className='absolute top-0 right-0 w-[200px] p-8 bur'>Circle</div> */}
                     <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
                 </div>
 
@@ -191,14 +184,14 @@ function LandingPage() {
                     <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
                 </div>
 
-                <div className='flex relative h-[400px]'>
-                    <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-45 h-90 z-20'>
+                <div className='flex relative h-[350px]'>
+                    <figure className='absolute bottom-10 right-5  rounded-lg overflow-hidden w-35 h-75 z-20'>
                         <img src={Overview} alt={'Overview'} className='w-full'/>
                     </figure>
-                    <figure className='absolute bottom-0 left-5  rounded-lg overflow-hidden w-45 h-100 z-10'>
+                    <figure className='absolute bottom-0 left-5  rounded-lg overflow-hidden w-35 h-85 z-10'>
                         <img src={WeeklyMagazineSignup} alt={'WeeklyMagazineSignup'} className='w-full'/>
                     </figure>
-                    <figure className='absolute bottom-0 left-1/2 transform -translate-x-1/2  rounded-lg overflow-hidden w-45 h-fit  z-30'>
+                    <figure className='absolute bottom-0 left-1/2 transform -translate-x-1/2  rounded-lg overflow-hidden w-35 h-fit  z-30'>
                         <img src={YourContentPerformance} alt={'YourContentPerformance'} className='w-full'/>
                     </figure>
                 </div>
@@ -206,36 +199,28 @@ function LandingPage() {
                 <button 
                     // onClick={handleJoinWaitList} 
                     onClick={openWaitList}
-                    className='bg-[#1A1A1A] text-[#F9FBFA] py-4 px-10 rounded-full font-bold shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform'
+                    className='bg-[#1A1A1A] text-[#F9FBFA] py-4 px-15 rounded-full font-bold shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform'
                 >
                     Join the WaitList!
                 </button>
 
                 <p className='text-lg text-[#F9FBFA] font-medium'>Early access opening soon.</p>
 
-                <div className='flex gap-2 w-fit'>
+                {/* <div className='flex gap-2 w-fit'>
                     <p className='text-[#2C2C2C]'>Swipe to view more</p>
                     <button onClick={handleViewMore}>
-                        {/* <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="#2C2C2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg> */}
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="animate-bounce">
                         <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
-
                     </button>
-                </div>
+                </div> */}
         </section>
     
-    {/* <div className='bg-linear-to-b from-[#38E5A6] to-[#38E5A6] w-full h-4' /> */}
-
+{/* 
         <section className={primaryGradientSectionStyle}>
-                {/* <div className='snap-center snap-always min-h-screen'> */}
-                    <div className='relative'>
-
+                <div className='relative'>
                     <p className='text-xl text-[#F9FBFA] font-bold'>Everything you need in one place</p>
                     <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' />
-
                 </div>
 
                 <div className='space-y-8 relative bg-red'>
@@ -262,14 +247,10 @@ function LandingPage() {
                     />
 
                 </div>
-            </section>
+            </section> */}
 
-            <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] snap-center snap-always'>
-                {/* <div className='snap-center snap-always min-h-screen'> */}
-                    <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work in your favor</p>
-
-                {/* <div className='bg-[#F9FBFAE5] grid place-items-center rounded-3xl p-4'> */}
-                {/* <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border-gray-600 border'> */}
+            {/* <section className='px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(150%_100%_at_50%_0%)] snap-center snap-always'>
+                <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work in your favor</p>
                 <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
                     <img src={ClarityOverGuesswork} alt="" />
                     <div className='grid place-items-center'>
@@ -280,7 +261,6 @@ function LandingPage() {
                     </div>
                 </div>
 
-                {/* <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border-gray-600 border'> */}
                 <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
                     <img src={SustainableGrowth} alt="" />
                     <div className='grid place-items-center'>
@@ -291,7 +271,6 @@ function LandingPage() {
                     </div>
                 </div>
                 
-                {/* <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border-gray-600 border'> */}
                 <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'> 
                     <img src={FairMonetization} alt="" />
                     <div className='grid place-items-center'>
@@ -301,19 +280,10 @@ function LandingPage() {
                         </p>
                     </div>
                 </div>
-            </section>
-
-            {/* <section className='px-4 py-12 bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'>
-                <p className='text-[#2C2C2C] font-bold text-lg'>Built with Creators</p>
-
-                <p className='text-[#000000] font-normal'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
-
-                <StackedCarousel  />
-
             </section> */}
 
-            {/* <section className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'> */}
-            <section 
+            
+            {/* <section 
                 className='px-4 py-12 grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
                 ref={faqRef}
             >
@@ -321,26 +291,24 @@ function LandingPage() {
                     <Faqs />
                     <p>So what are you waiting for?</p>
 
-                    {/* add the button shadow */}
                     <button 
                         // onClick={handleJoinWaitList}
+                        // add the button shadow
                         onClick={openWaitList}
                         className='bg-[#2C2C2C] px-15 py-2 text-[#F9FBFA] rounded-3xl'
                     >Join the WaitList!</button>
                 </div>
 
-            </section>
+            </section> */}
 
-            <div className=''>
+            {/* <div className=''>
                 <Footer />
-            </div>
+            </div> */}
 
             
-            {/* {isJoinWaitListActive && <WaitList handleJoinWaitList={handleJoinWaitList} /> } */}
-            {isJoinWaitListActive && <WaitList onClose={closeWaitList} /> }
         </div>
+            {isJoinWaitListActive && <WaitList onClose={closeWaitList} /> }
 
-       {/* {isJoinWaitListActive && <WaitList handleJoinWaitList={handleJoinWaitList} /> }  */}
     </>
   )
 }
