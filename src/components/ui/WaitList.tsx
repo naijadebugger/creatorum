@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { supabase } from '../../lib/supabaseClient.js';
 
 interface WaitListProps {
   // handleJoinWaitList: () => void;
@@ -314,8 +315,21 @@ function WaitList({ onClose }: WaitListProps) {
     if (Object.keys(newErrors).length === 0) {
       setIsSubmitting(true);
       try {
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        console.log('Form submitted:', formData);
+        // await new Promise(resolve => setTimeout(resolve, 1000));
+        // console.log('Form submitted:', formData);
+        const { error } = await supabase
+  .from('creatorum_launch_waitlist')
+  .insert({
+    full_name: formData.fullName,
+    email: formData.email,
+    joining_as: formData.joiningAs,
+    purpose: formData.purpose,
+  });
+
+if (error) {
+  console.error(error);
+  throw error;
+}
         
         setIsSuccess(true);
         

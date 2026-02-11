@@ -105,14 +105,14 @@ function LandingPage() {
     }, [isJoinWaitListActive]);
 
     // const handleJoinWaitList = (e: React.MouseEvent<HTMLButtonElement>): void => {
-    // const handleJoinWaitList = (): void => {
-    //     console.log("user wants to join waitList")
-    //     // set
-    //     setIsJoinWaitListActive(!isJoinWaitListActive)
-    //     // useRef to navigate to the top of WaitList container
+    const handleJoinWaitList = (): void => {
+        console.log("user wants to join waitList")
+        // set
+        setIsJoinWaitListActive(!isJoinWaitListActive)
+        // useRef to navigate to the top of WaitList container
 
-    //     // setTimeout() wait mini seconds then change
-    // }
+        // setTimeout() wait mini seconds then change
+    }
 
     const openWaitList = (): void => {
         setIsJoinWaitListActive(true)
@@ -197,12 +197,13 @@ function LandingPage() {
                 </div>
 
                 <button 
-                    // onClick={handleJoinWaitList} 
+                    onClick={handleJoinWaitList} 
                     // onClick={openWaitList}
-                    onClick={() => window.open(
-                    "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
-                    "_blank"
-                )}
+                //     onClick={() => window.open(
+                //     "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
+                //     "_blank"
+                // )}
+                
                     className='bg-[#1A1A1A] text-[#F9FBFA] py-4 px-15 rounded-full font-bold shadow-[0_20px_40px_rgba(0,0,0,0.3)] hover:scale-105 transition-transform'
                 >
                     Join the WaitList!

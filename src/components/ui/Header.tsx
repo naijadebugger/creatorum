@@ -83,11 +83,11 @@ function Header({ scrollToTop, isScrolled, scrollToBottom, handleJoinWaitList }:
 
             <button 
               className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg whitespace-nowrap mt-2 border-t border-gray-200 pt-4 w-full text-left' 
-              // onClick={() => handleMenuItemClick(handleJoinWaitList)}
-              onClick={() => window.open(
-              "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
-              "_blank"
-            )}
+              onClick={() => handleMenuItemClick(handleJoinWaitList)}
+            //   onClick={() => window.open(
+            //   "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
+            //   "_blank"
+            // )}
             >
               Join Waitlist
             </button>
