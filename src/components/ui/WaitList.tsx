@@ -317,26 +317,24 @@ function WaitList({ onClose }: WaitListProps) {
       try {
         // await new Promise(resolve => setTimeout(resolve, 1000));
         // console.log('Form submitted:', formData);
-        const { error } = await supabase
-  .from('creatorum_launch_waitlist')
-  .insert({
-    full_name: formData.fullName,
-    email: formData.email,
-    joining_as: formData.joiningAs,
-    purpose: formData.purpose,
-  });
+            const { error } = await supabase
+      .from('creatorum_launch_waitlist')
+      .insert({
+        full_name: formData.fullName,
+        email: formData.email,
+        joining_as: formData.joiningAs,
+        purpose: formData.purpose,
+      });
 
-if (error) {
-  console.error(error);
-  throw error;
-}
-        
-        setIsSuccess(true);
-        
-        setTimeout(() => {
-          // handleJoinWaitList();
-          onClose();
-        }, 2500);
+    if (error) {
+      console.error(error);
+      throw error;
+    }
+      setIsSuccess(true);
+
+      setTimeout(() => {
+        onClose();
+      }, 2500);
       } catch (error) {
         console.error('Submission error:', error);
       } finally {
@@ -350,7 +348,6 @@ if (error) {
     const hasValue = formData[fieldName as keyof FormDataState];
     const hasError = touched[fieldName] && errors[fieldName];
 
-    // Base classes - always present
     let className = 'border-2 rounded-full py-3 px-4 transition-all duration-200 ';
     
     if (hasError) {

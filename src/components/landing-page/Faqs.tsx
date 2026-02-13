@@ -46,7 +46,7 @@ function Faqs() {
 
   return (
     <>
-      <p className='font-bold texts-lg'>FAQ</p>
+      <p className='font-bold text-2xl'>FAQ</p>
 
       <div className='space-y-2'>{faqs?.map(faq => 
         <div key={faq.question} className=''>
@@ -55,7 +55,8 @@ function Faqs() {
           <div className='space-y-3 py-4 px-5 rounded-sm bg-[#38E5A61A]'>
 
             <div className='flex justify-between items-center w-full'>
-                <p>{faq.question}</p>
+                {/* <p className='text-lg border-b border-gray-400'>{faq.question}</p> */}
+                <p className='text-lg'>{faq.question}</p>
 
                 {/* for that FAQ, there's no reverse arrow to collapse the dropdown */}
                 <button onClick={(e) => handleFaqDropdown(e, faq)}>

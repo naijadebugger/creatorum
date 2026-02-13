@@ -1,3 +1,26 @@
+const socials = [
+  {
+    title: "instagram",
+    src:  "https://www.instagram.com/creatorum_hub", // company's x account
+    logo: InstagramLogo
+  },
+
+  {
+    title: "x",
+    src:  "https://x.com/Creatorum_hub", // company's x account
+    logo: XLogo
+  },
+
+   {
+    title: "gmail",
+    // src:  "creatorum.team@gmail.com", // company's email address
+    src: "mailto:creatorum.team@gmail.com",
+    logo: GmailLogo
+  },
+
+
+]
+
 The src/vite-env.d.ts file is a TypeScript declaration file used in Vite projects to provide TypeScript IntelliSense and type definitions for environment variables and other client-side environment shims. It is typically auto-generated when you create a new Vite project with TypeScript.
 
 

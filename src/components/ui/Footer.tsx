@@ -8,19 +8,19 @@ import GmailLogo from '../../assets/footer/gmail-logo.png'
 const socials = [
   {
     title: "instagram",
-    src:  "", // company's x account
+    src:  "https://www.instagram.com/creatorum_hub",
     logo: InstagramLogo
   },
 
   {
     title: "x",
-    src:  "", // company's x account
+    src:  "https://x.com/Creatorum_hub",
     logo: XLogo
   },
 
    {
     title: "gmail",
-    src:  "", // company's email address
+    src: "mailto:creatorum.team@gmail.com",
     logo: GmailLogo
   },
 
@@ -30,19 +30,27 @@ const socials = [
 
 function Footer() {
   return (
-    <div className='grid place-items-center gap-y-5  bg-[#000000] w-full  [clip-path:ellipse(85%_100%_at_50%_100%)] py-15 px-'>
+    <div className='grid place-items-center items-center gap-y-10  bg-[#000000] w-full  [clip-path:ellipse(85%_100%_at_50%_100%)] py-20 px-'>
       <p className='text-[#FFFFFF]'>Connect with us</p>
 
-      <div className='flex gap-x-3'>
+      {/* <div className='flex gap-x-3'>
         {socials?.map(s => 
           <div key={s.title}>
-            {/* i may change this to a button with useNavigate() depending on our use case */}
             <Link to={s.src}>
               <img src={s.logo} alt="" />
             </Link>
           </div>
         )}
-      </div>
+      </div> */}
+          <div className='flex gap-x-3'>
+      {socials?.map(s => 
+        <div key={s.title}>
+          <a href={s.src} target={s.title !== "gmail" ? "_blank" : "_self"} rel="noreferrer">
+            <img src={s.logo} alt={s.title} />
+          </a>
+        </div>
+      )}
+</div>
 
 
       <p className='text-[#F9FBFA]'>Privacy Policy | Terms of service</p>
