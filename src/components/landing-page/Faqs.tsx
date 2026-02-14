@@ -9,9 +9,10 @@ function Faqs() {
   // const [faqs, setFaqs] = useState<FaqsAlias([]);
   const [faqs, setFaqs] = useState<FaqsAlias[]>([]);
   // FaqsAlias[]>([]);
-  const [isFaqDropdownActive, setIsFaqDropdownActive] = useState(false);
+  // const [isFaqDropdownActive, setIsFaqDropdownActive] = useState(false);
   // const [activeFaqDropdown, setActiveFaqDropdown] = useState(null);
-  const [activeFaqDropdown, setActiveFaqDropdown] = useState<string | null>(null);
+  // const [activeFaqDropdown, setActiveFaqDropdown] = useState<string | null>(null);
+  const [activeFaqDropdown, setActiveFaqDropdown] = useState<FaqsAlias | null>(null);
 
 
 
@@ -29,20 +30,18 @@ function Faqs() {
    
   // console.log("faqs:", faqs)
 // React.MouseEvent<HTMLButtonElement>
-  const handleFaqDropdown = (event: React.MouseEventHandler<HTMLButtonElement> , faq: string) => {
-    // console.log("FAQ dropdown")
-    // console.log("event;", event)
-    // console.log("clicked FAQ", faq)
+  // const handleFaqDropdown = (event: React.MouseEventHandler<HTMLButtonElement> , faq: FaqsAlias) => {
 
-    // console.log("activeFaqDropdown:", activeFaqDropdown)
-// 
     // setIsFaqDropdownActive(!isFaqDropdownActive);
 
     // if(activeFaqDropdown !== null) {
 
-      setActiveFaqDropdown(faq.question === activeFaqDropdown?.question ? null : faq)
+      // setActiveFaqDropdown(faq.question === activeFaqDropdown?.question ? null : faq)
+      const handleFaqDropdown = (event: React.MouseEvent<HTMLButtonElement>, faq: FaqsAlias) => {
+    setActiveFaqDropdown(faq.question === activeFaqDropdown?.question ? null : faq);
+};
     // }
-  }
+  // }
 
   return (
     <>
@@ -56,7 +55,7 @@ function Faqs() {
 
             <div className='flex justify-between items-center w-full'>
                 {/* <p className='text-lg border-b border-gray-400'>{faq.question}</p> */}
-                <p className='text-lg'>{faq.question}</p>
+                <p className='text-lg font-medium'>{faq.question}</p>
 
                 {/* for that FAQ, there's no reverse arrow to collapse the dropdown */}
                 <button onClick={(e) => handleFaqDropdown(e, faq)}>

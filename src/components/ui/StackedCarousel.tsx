@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 
-import StackedCarouselImage1 from '../../assets/stacked-carousel/image1.png'
-import StackedCarouselImage2 from '../../assets/stacked-carousel/image2.png'
-import StackedCarouselImage3 from '../../assets/stacked-carousel/image3.png'
-import StackedCarouselImage4 from '../../assets/stacked-carousel/image4.png'
+import StackedCarouselImage1 from '../../assets/stacked-carousel/image1.jpeg'
+import StackedCarouselImage2 from '../../assets/stacked-carousel/image2.jpeg'
+import StackedCarouselImage3 from '../../assets/stacked-carousel/image3.jpeg'
+import StackedCarouselImage4 from '../../assets/stacked-carousel/image4.jpeg'
 
 const items = [
   { id: 1, img: StackedCarouselImage1, label: '#' },
@@ -24,7 +24,7 @@ export default function StackedCarousel() {
   }, []); // Empty dependency array = runs once on mount
 
   return (
-    <div className="flex flex-col items-center bg-lack p-8 rounded-3xl w-80">
+    <div className="flex flex-col items-center rounded-3xl w-80">
       <div className="relative h-100 w-full flex items-center justify-center overflow-hidden">
         {items.map((item, i) => {
           const offset = i - index;
@@ -44,13 +44,13 @@ export default function StackedCarousel() {
               className={`
                 absolute transition-all duration-500 ease-in-out
                 rounded-xl shadow-xl flex items-center justify-center
-                ${isActive ? 'z-30 w-42 h-42' : 'z-10 w-44 h-44 opacity-60'}
+                ${isActive ? 'z-30  w-80 h-80' : 'z-10 w-44 h-44 opacity-60'}
               `}
               style={{
                 transform: `translateX(${adjustedOffset * 200}px) scale(${isActive ? 1 : 0.8})`,
               }}
             >
-              <img src={item.img} className="object-contain" alt={item.label} />
+              <img src={item.img} className=" w-f l object-fill" alt={item.label} />
             </div>
           );
         })}

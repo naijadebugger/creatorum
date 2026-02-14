@@ -165,10 +165,10 @@ function LandingPage() {
         <div className="relative h-screen overflow-y-scroll overflow-x-hidden w-full">
             {/* i'll probably move this <section> to be a component */}
             {/* 1st section: Home */}
-            <section className={` px-4 py-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-10 min-h-screen ` } ref={homeRef}>
+            <section className={` px-4 pt-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}>
                 
                 <div className='relative'>
-                    <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start py-5'>The Operating System For Modern Creators.</h1>
+                    <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start pt-5'>The Operating System For Modern Creators.</h1>
                     {/* glow divs */}
                     {/* <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/90 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 right-0 w-20 h-40 bg-white/90 z-0 blur-[70px] pointer-events-none' />
@@ -211,14 +211,14 @@ function LandingPage() {
 
                 <p className='text-lg text-[#F9FBFA] font-medium'>Early access opening soon.</p>
 
-                <div className='flex gap-2 w-fit'>
+                {/* <div className='flex gap-2 w-fit'>
                     <p className='text-[#2C2C2C]'>Swipe to view more</p>
                     <button onClick={handleViewMore}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="animate-bounce">
                         <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                     </button>
-                </div>
+                </div> */}
             </section>
         
             {/* 2nd section: About US */}
@@ -270,7 +270,7 @@ function LandingPage() {
                     {/* <p className=' font-bold text-[#2C2C2C] text-xl px-2 mb-4 z-50'>Designed to 
                     work for YOU!</p> */}
 
-                <div className='relative z-10 top-10 flex flex-col items-center justify-center gap-y-5'>
+                <div className='relative z-10 top-0 flex flex-col items-center justify-center gap-y-5'>
                     <div className='flex flex-col gap-4 max-w-md w-full px-4'>
                         <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
                             <img src={RealMonetization} alt="" />
@@ -307,11 +307,11 @@ function LandingPage() {
        
             {/* 4th section: Features */}
             <section 
-                className='relative px-4 py-12 min-h-screen  snap-always'
+                className='relative px-4 py-12 min-h-screen'
                 ref={featuresRef}
             >
                 <div className='absolute inset-0 bg-linear-to-b [clip-path:ellipse(70%_20%_at_50%_0%)] z-10' />
-                <div className='relative z-10 top-10 flex flex-col items-center justify-between gap-y-20'>
+                <div className='relative z-10 top-0 flex flex-col items-center justify-between gap-y-20'>
                     <p className='text-[#2C2C2C] font-bold text-xl' >Built with Creators</p>
                     <p className='text-lg'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
                     <StackedCarousel />
@@ -321,7 +321,7 @@ function LandingPage() {
 
             {/* 5th section section: FAQs */}
             <section 
-                className='px-4 py-12 grid place-items-center gap-y-5   snap-always '
+                className='px-4 grid place-items-center gap-y-5  '
                 ref={faqsRef}
             >
                 <div className='grid place-items-center gap-y-10'>
