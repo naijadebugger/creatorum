@@ -75,38 +75,22 @@ function LandingPage() {
     const { scrollYProgress } = useScroll()
 
     // const faqsRef = useRef(null);
-    const homeRef = useRef<HTMLDivElement>(null); // This is your "anchor"
+    const homeRef = useRef<HTMLDivElement>(null)
     const aboutUsRef = useRef<HTMLDivElement>(null)
     const benefitsRef = useRef<HTMLDivElement>(null)
     const featuresRef = useRef<HTMLDivElement>(null)
     const faqsRef = useRef<HTMLDivElement>(null);
 
     
-    // const primaryGradientSectionStyle = ' px-4 py-20 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
-    // cons= 'px-  px-4 py-20 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always4 py-20 bg-linear-to-b from-[#1A4C3A] from-0% via-[#1E5F43] via-0% via-[#247A4D] via-40% via-[#2B9659] via-60% via-[#31B166] via-80% to-[#38E5A6] to-100% grid place-items-center gap-y-5 min-h-screen snap-center snap-always'
+    // const primaryGradientSectionStyle = ' px-4 py-20 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen  snap-always'
+    // cons= 'px-  px-4 py-20 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen  snap-always4 py-20 bg-linear-to-b from-[#1A4C3A] from-0% via-[#1E5F43] via-0% via-[#247A4D] via-40% via-[#2B9659] via-60% via-[#31B166] via-80% to-[#38E5A6] to-100% grid place-items-center gap-y-5 min-h-screen  snap-always'
 
     // const myRef = useRef<HTMLDivElement>(null);
-    const scrollToHome = () => {
-        // window.scrollTo({ top: 0, behavior: 'smooth' });
-        homeRef.current?.scrollIntoView({ behavior: 'smooth' });
-        // window.scrollTo(0,0)
-    };
-
-    const scrollToAboutUs = () => {
-        aboutUsRef.current?.scrollIntoView({ behavior: "smooth"});
-    }
-
-    const scrollToBenefits = () => {
-        benefitsRef.current?.scrollIntoView({ behavior: "smooth"});
-    }
-
-    const scrollToFeatures = () => {
-        featuresRef.current?.scrollIntoView({ behavior: "smooth"});
-    }
-
-    const scrollToFaqs= () => {
-        faqsRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
+    const scrollToHome = () => homeRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const scrollToAboutUs = () => aboutUsRef.current?.scrollIntoView({ behavior: "smooth"});
+    const scrollToBenefits = () => benefitsRef.current?.scrollIntoView({ behavior: "smooth"});
+    const scrollToFeatures = () => featuresRef.current?.scrollIntoView({ behavior: "smooth"});
+    const scrollToFaqs= () => faqsRef.current?.scrollIntoView({ behavior: 'smooth' });
     
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -133,20 +117,11 @@ function LandingPage() {
         setIsJoinWaitListActive(!isJoinWaitListActive)
         // useRef to navigate to the top of WaitList container
 
-        // setTimeout() wait mini seconds then change
     }
 
-    const openWaitList = (): void => {
-        setIsJoinWaitListActive(true)
-    }
-
-    const closeWaitList = (): void => {
-        setIsJoinWaitListActive(false)
-    }
-
-    const handleViewMore = (): void => {
-        console.log("user wants to view more")
-    }
+    const openWaitList = (): void => setIsJoinWaitListActive(true);
+    const closeWaitList = (): void => setIsJoinWaitListActive(false);
+    const handleViewMore = (): void => console.log("user wants to view more");
 
     // const handleJoinWaitList = (): void => {
     //     console.log("user wants to join the waitList")
@@ -176,7 +151,6 @@ function LandingPage() {
     }
 
   return (
-
     <>
         <Header 
             isScrolled={isScrolled} 
@@ -188,13 +162,10 @@ function LandingPage() {
             handleJoinWaitList={openWaitList} 
         />
         {/* the homeRef should bring the user here and not the section */}
-        <div className="relative h-screen overflow-y-scroll overflow-x-hidden snap-y  scroll-smooth w-full">
-        
-        {/* i'll probably move this <section> to be a component */}
-
+        <div className="relative h-screen overflow-y-scroll overflow-x-hidden w-full">
+            {/* i'll probably move this <section> to be a component */}
             {/* 1st section: Home */}
-         {/* <section className={` py-10  px-4 bg-linear-to-b  from-[#1A4C3A] from-5% to-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always` } ref={homeRef}> */}
-            <section className={` px-4 py-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-10 min-h-screen snap-center` } ref={homeRef}>
+            <section className={` px-4 py-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center gap-y-10 min-h-screen ` } ref={homeRef}>
                 
                 <div className='relative'>
                     <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start py-5'>The Operating System For Modern Creators.</h1>
@@ -251,23 +222,17 @@ function LandingPage() {
             </section>
         
             {/* 2nd section: About US */}
-            {/* <section className={' px-4 py-20 bg-linear-to-b  to-[#1A4C3A] -from-20% from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'}> */}
-            {/* <section className={' px-4 py-20 bg-linear-to-b  to-[#38efac] -from-20% from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen snap-center snap-always'}> */}
             <section 
-                className={' px-4 py-20 bg-[#38E5A6] grid place-items-center gap-y-10 min-h-screen snap-center'}
+                className={' px-4 py-20 bg-[#38E5A6] grid place-items-center gap-y-10 min-h-screen '}
                 ref={aboutUsRef}
             >
             
                 <div className='relative'>
                     <p className='text-xl text-[#F9FBFA] font-bold'>Everything you need in one place</p>
                     {/* glow divs */}
-                    {/* <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/80 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 right-0 w-40 h-30 bg-white/90 z-0 blur-[70px] pointer-events-none' />
                 </div>
-
-                {/* <div className='space-y-8 relative bg-red'> */}
                 <div className='space-y-6 w-full max-w-md'>
-                    
                     <AnimatedFeatureCard 
                         title={'Monetization without friction'}
                         description={'Creators can earn through product sales and resales, subscriptions, deals and so much more - all from a single storefront link.'}
@@ -292,86 +257,14 @@ function LandingPage() {
 
                 </div>
             </section>
-           {/* <div className='grid place-items-center gap-y-5  bg-[#000000] w-full  [clip-path:ellipse(85%_100%_at_50%_100%)] py-15 px-'></div> */}
-            {/* <section className=' relative px-4 py-12  bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(140%_70%_at_50%_0%)] snap-center snap-always'>
-                <div className='absolute w-80 z-20'>                
-                    <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work for YOU!</p>
-                    <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
-                        <img src={RealMonetization} alt="" />
-                        <div className='grid place-items-center'>
-                            <p className='text-lg font-semibold'>Real Monetization</p>
-                            <p className='font-normal'>
-                                Earn, collaborate, and sell in ways that reward performance and transparency.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className='bg-[#F9FBFAE5]  flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
-                        <img src={SustainableGrowth} alt="" />
-                        <div className='grid place-items-center'>
-                            <p className='text-lg font-semibold'>Sustainable Growth</p>
-                            <p className='font-normal'>
-                                Build long-term value without chasing algorithms or burning out.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'> 
-                        <img src={ClarityOverGuesswork} alt="" />
-                        <div className='grid place-items-center'>
-                            <p className='text-lg font-semibold'>Clarity over guesswork</p>
-                            <p className='font-normal'>
-                                Make decisions using real insights instead of assumptions and vanity metrics.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
-            {/* <section className='relative px-4 py-12 bg-linear-to-b to-white from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden [clip-path:ellipse(140%_70%_at_50%_0%)] snap-center snap-always'> */}
-            {/* <section className='relative px-4 py-12 bg-linear-to-b to-blue-200 from-[#38E5A6] grid place-items-center gap-y-5 min-h-screen overflow-hidden snap-center snap-always [clip-path:ellipse(140%_70%_at_50%_0%)]'>
-                <div className='absolute left-2 inset-0 z-20 flex flex-col items-center justify-center'>
-                    <p className='font-bold text-[#2C2C2C] text-xl px-2 mb-4'>Designed to work for YOU!</p>
-                    <div className='flex flex-col gap-4 max-w-md w-full px-4'>
-                        <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
-                            <img src={RealMonetization} alt="" />
-                            <div className='grid place-items-center'>
-                                <p className='text-lg font-semibold'>Real Monetization</p>
-                                <p className='font-normal'>
-                                    Earn, collaborate, and sell in ways that reward performance and transparency.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
-                            <img src={SustainableGrowth} alt="" />
-                            <div className='grid place-items-center'>
-                                <p className='text-lg font-semibold'>Sustainable Growth</p>
-                                <p className='font-normal'>
-                                    Build long-term value without chasing algorithms or burning out.
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'> 
-                            <img src={ClarityOverGuesswork} alt="" />
-                            <div className='grid place-items-center'>
-                                <p className='text-lg font-semibold'>Clarity over guesswork</p>
-                                <p className='font-normal'>
-                                    Make decisions using real insights instead of assumptions and vanity metrics.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
-
+         
             {/* 3rd section: Benefits  */}
-            {/* <section className='relative px-4 py-12 min-h-screen snap-center snap-always'> */}
+            {/* <section className='relative px-4 py-12 min-h-screen  snap-always'> */}
             <section 
-                className='relative min-h-screen snap-center bg-white py-10 grid place-items-center'
+                className='relative min-h-screen  bg-white py-10 grid place-items-center'
                 ref={benefitsRef}
             >   
-                <p className='absolute top-20 font-bold text-[#2C2C2C] text-xl z-50'>Designed to work for YOU!</p>
+                <p className='absolute top-0 font-bold text-[#2C2C2C] text-xl z-50'>Designed to work for YOU!</p>
                     
                 <div className='absolute inset-0 bg-linear-to-b to-white from-[#38E5A6] [clip-path:ellipse(140%_50%_at_50%_0%)] z-10' />
                     {/* <p className=' font-bold text-[#2C2C2C] text-xl px-2 mb-4 z-50'>Designed to 
@@ -411,51 +304,24 @@ function LandingPage() {
                     </div>
                 </div>
             </section>  
-
-            {/* features section */}
-            {/* <section 
-                // className=' px-4 py-12 grid place-items-center min-h-screen gap-y-5  snap-center snap-always [clip-path:ellipse(140%_50%_at_50%_0%)] z-10 bg-[#38E5A6]'
-                className=' px-4 py- grid place-items-center min-h-screen gap-y-5  snap-center snap-always w-full bg-amber-300'
-            >
-                    <p className='w-full py-10 [clip-path:ellipse(140%_50%_at_50%_0%)] z-10 bg-[#38E5A6]' >Built with Creators</p>
-
-                    <p className='bg-amber-300'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
-              
-            </section> */}
-
-            {/* 3rd section: Features */}
+       
+            {/* 4th section: Features */}
             <section 
-                className='relative px-4 py-12 min-h-screen snap-center snap-always'
+                className='relative px-4 py-12 min-h-screen  snap-always'
                 ref={featuresRef}
             >
-            {/* <section className='relative px-4 py-12 min-h-screen snap-center snap-always bg-white overflow-hidden'> */}
-            
-                <div className='absolute inset-0 bg-linear-to-b to-white from-[#38E5A6] [clip-path:ellipse(70%_20%_at_50%_0%)] z-10' />
-                {/* <div className='absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[40%] bg-[#38E5A6] rounded-b-[100%]' /> */}
-
-                
+                <div className='absolute inset-0 bg-linear-to-b [clip-path:ellipse(70%_20%_at_50%_0%)] z-10' />
                 <div className='relative z-10 top-10 flex flex-col items-center justify-between gap-y-20'>
-                {/* <div className='relative z-10 flex flex-col items-center gap-y-10 pt-5'> */}
-                
                     <p className='text-[#2C2C2C] font-bold text-xl' >Built with Creators</p>
                     <p className='text-lg'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
                     <StackedCarousel />
-                    {/* <p className='font-bold text-[#2C2C2C] text-xl px-2'>Designed to work for YOU!</p>
-                    <div className='flex flex-col gap-4 max-w-md w-full px-4'>
-                        <div className='bg-[#F9FBFAE5] flex items-center flex-col justify-center rounded-3xl px-6 py-8 border border-gray-100 shadow-sm'>
-                     
-                        </div>
-
-                   
-                    </div> */}
                 </div>
             </section>
 
 
-
-            {/* 4th section section: FAQs */}
+            {/* 5th section section: FAQs */}
             <section 
-                className='px-4 py-12 grid place-items-center gap-y-5  snap-center snap-always '
+                className='px-4 py-12 grid place-items-center gap-y-5   snap-always '
                 ref={faqsRef}
             >
                 <div className='grid place-items-center gap-y-10'>

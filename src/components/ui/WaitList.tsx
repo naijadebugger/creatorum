@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../../lib/supabaseClient.js';
+import Socials from './Socials.js';
 
 interface WaitListProps {
   // handleJoinWaitList: () => void;
@@ -477,6 +478,8 @@ function WaitList({ onClose }: WaitListProps) {
           </button>
         </form>
       )}
+
+      <Socials connectWithUsTextStyling='#0000' />
     </div>
   );
 }

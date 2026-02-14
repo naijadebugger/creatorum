@@ -19,9 +19,7 @@ interface HeaderProps {
 function Header({ scrollToHome, isScrolled, scrollToAboutUs, scrollToBenefits, scrollToFeatures, scrollToFaqs, handleJoinWaitList,  }: HeaderProps) {
   const [isBurgerMenuActive, setIsBurgerMenuActive] = useState(false);
 
-  const handleBurgerMenu = (): void => {
-    setIsBurgerMenuActive(!isBurgerMenuActive);
-  };
+  const handleBurgerMenu = (): void => setIsBurgerMenuActive(!isBurgerMenuActive);
 
   const handleMenuItemClick = (action: () => void) => {
     action();
@@ -30,7 +28,9 @@ function Header({ scrollToHome, isScrolled, scrollToAboutUs, scrollToBenefits, s
 
   return (
     <nav className='flex fixed h-15 bg-[#A3A3A340] backdrop-blur-sm justify-between items-center border-b-[#F9FBFA] w-full top-0 p-2 z-50'>
-      <h1 className='text-[#2C2C2C] text-3xl font-semibold px-4'>Creatorum</h1>
+      <h1 className='text-[#2C2C2C] text-3xl font-semibold px-4'>
+        Creatorum
+      </h1>
 
       <div className='grid place-items-end gap-y-1'>
         <button onClick={handleBurgerMenu} className='px-4' aria-label="Toggle menu">
@@ -45,22 +45,19 @@ function Header({ scrollToHome, isScrolled, scrollToAboutUs, scrollToBenefits, s
           )}
         </button>
 
-        {/* Hamburger Menu with slide-in animation */}
+        {/* hamburger menu with slide-in animation */}
         <div 
           className={`fixed top-15 right-0 bg-[#F9FBFA] shadow-lg rounded-tl-3xl rounded-bl-3xl z-50 transition-transform duration-300 ease-in-out ${
             isBurgerMenuActive ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
           <div className='flex flex-col items-start px-12 py-6 gap-y-4'>
-            <Link to={''} className='w-full'>
               <button 
                 onClick={() => handleMenuItemClick(scrollToHome)}
                 className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
               >
                 Home
               </button>
-            </Link>
-
               <button
                 // onClick={() => setIsBurgerMenuActive(false)}
                 onClick={() => handleMenuItemClick(scrollToFeatures)}

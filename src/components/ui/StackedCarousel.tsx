@@ -9,7 +9,7 @@ const items = [
   { id: 1, img: StackedCarouselImage1, label: '#' },
   { id: 2, img: StackedCarouselImage2, label: '#' },
   { id: 3, img: StackedCarouselImage3, label: '#' },
-  { id: 4, img: StackedCarouselImage4, label: '#' }, // Fixed duplicate id
+  { id: 4, img: StackedCarouselImage4, label: '#' },
 ];
 
 export default function StackedCarousel() {
@@ -18,13 +18,13 @@ export default function StackedCarousel() {
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prevIndex) => (prevIndex + 1) % items.length);
-    }, 2000); // Change every 2 seconds
+    }, 2500); // Change every 2.5seconds
 
     return () => clearInterval(interval);
   }, []); // Empty dependency array = runs once on mount
 
   return (
-    <div className="flex flex-col items-center bg-black p-8 rounded-3xl w-80">
+    <div className="flex flex-col items-center bg-lack p-8 rounded-3xl w-80">
       <div className="relative h-100 w-full flex items-center justify-center overflow-hidden">
         {items.map((item, i) => {
           const offset = i - index;
@@ -44,13 +44,13 @@ export default function StackedCarousel() {
               className={`
                 absolute transition-all duration-500 ease-in-out
                 rounded-xl shadow-xl flex items-center justify-center
-                ${isActive ? 'z-30 w-32 h-32' : 'z-10 w-24 h-24 opacity-60'}
+                ${isActive ? 'z-30 w-42 h-42' : 'z-10 w-44 h-44 opacity-60'}
               `}
               style={{
-                transform: `translateX(${adjustedOffset * 100}px) scale(${isActive ? 1 : 0.8})`,
+                transform: `translateX(${adjustedOffset * 200}px) scale(${isActive ? 1 : 0.8})`,
               }}
             >
-              <img src={item.img} className="p-4 object-contain" alt={item.label} />
+              <img src={item.img} className="object-contain" alt={item.label} />
             </div>
           );
         })}

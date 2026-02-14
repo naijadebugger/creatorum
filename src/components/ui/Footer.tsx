@@ -1,37 +1,18 @@
-import React from 'react'
-import StackedCarousel from './StackedCarousel.js'
-import { Link } from 'react-router-dom'
-import InstagramLogo from '../../assets/footer/Instagram-logo.png'
-import XLogo from '../../assets/footer/x-logo.png'
-import GmailLogo from '../../assets/footer/gmail-logo.png'
+// import React from 'react'
+// import StackedCarousel from './StackedCarousel.js'
+// import { Link } from 'react-router-dom'
+// import InstagramLogo from '../../assets/footer/Instagram-logo.png'
+// import XLogo from '../../assets/footer/x-logo.png'
+// import GmailLogo from '../../assets/footer/gmail-logo.png'
 
-const socials = [
-  {
-    title: "instagram",
-    src:  "https://www.instagram.com/creatorum_hub",
-    logo: InstagramLogo
-  },
+import Socials from "./Socials.js"
 
-  {
-    title: "x",
-    src:  "https://x.com/Creatorum_hub",
-    logo: XLogo
-  },
-
-   {
-    title: "gmail",
-    src: "mailto:creatorum.team@gmail.com",
-    logo: GmailLogo
-  },
-
-
-]
 
 
 function Footer() {
   return (
     <div className='grid place-items-center items-center gap-y-10  bg-[#000000] w-full  [clip-path:ellipse(85%_100%_at_50%_100%)] py-20 px-'>
-      <p className='text-[#FFFFFF]'>Connect with us</p>
+{/* <div className='grid place-items-center items-center gap-y-10 bg-black w-full [clip-path:ellipse(120%_80%_at_50%_100%)] py-24'> */}
 
       {/* <div className='flex gap-x-3'>
         {socials?.map(s => 
@@ -42,15 +23,7 @@ function Footer() {
           </div>
         )}
       </div> */}
-          <div className='flex gap-x-3'>
-      {socials?.map(s => 
-        <div key={s.title}>
-          <a href={s.src} target={s.title !== "gmail" ? "_blank" : "_self"} rel="noreferrer">
-            <img src={s.logo} alt={s.title} />
-          </a>
-        </div>
-      )}
-</div>
+      <Socials connectWithUsTextStyling={'text-white'} />         
 
 
       <p className='text-[#F9FBFA]'>Privacy Policy | Terms of service</p>
