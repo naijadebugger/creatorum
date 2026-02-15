@@ -1,3 +1,54 @@
+The key difference is that one is a type and the other is a type alias for a function signature:
+React.MouseEvent<HTMLButtonElement>
+
+This is the actual event object type - it represents the event itself that gets passed to your handler function.
+typescript
+
+// The event parameter type
+const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  console.log(event.clientX, event.clientY);
+};
+
+React.MouseEventHandler<HTMLButtonElement>
+
+This is a type alias for the handler function itself - it describes a function that takes a MouseEvent and returns nothing (void).
+typescript
+
+// The handler function type
+const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
+  console.log(event.clientX, event.clientY);
+};
+
+Practical Usage
+tsx
+
+// Using MouseEvent (event parameter type)
+<button onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+  handleClick(event);
+}}>Click me</button>
+
+// Using MouseEventHandler (handler type)
+const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
+  console.log('Clicked!');
+};
+
+<button onClick={handleClick}>Click me</button>
+
+Under the Hood
+
+MouseEventHandler is essentially defined as:
+typescript
+
+type MouseEventHandler<T = Element> = (event: MouseEvent<T>) => void;
+
+So they're closely related - one is the function signature, the other is the parameter type that function accepts.
+
+event: React.MouseEventHandler<HTMLButtonElement>
+event: React.MouseEvent<HTMLButtonElement>
+
+what is the difference between this 2
+.........................................
+
 const socials = [
   {
     title: "instagram",

@@ -25,7 +25,7 @@ export default function StackedCarousel() {
 
   return (
     <div className="flex flex-col items-center rounded-3xl w-80">
-      <div className="relative h-100 w-full flex items-center justify-center overflow-hidden">
+      <div className="relative h-100 w-full h- flex items-center justify-center overflow-hidden">
         {items.map((item, i) => {
           const offset = i - index;
           const isActive = i === index;
@@ -50,7 +50,7 @@ export default function StackedCarousel() {
                 transform: `translateX(${adjustedOffset * 200}px) scale(${isActive ? 1 : 0.8})`,
               }}
             >
-              <img src={item.img} className=" w-f l object-fill" alt={item.label} />
+              <img src={item.img} className=" size-full l object-contain" />
             </div>
           );
         })}

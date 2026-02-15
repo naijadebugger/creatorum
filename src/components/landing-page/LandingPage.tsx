@@ -165,10 +165,10 @@ function LandingPage() {
         <div className="relative h-screen overflow-y-scroll overflow-x-hidden w-full">
             {/* i'll probably move this <section> to be a component */}
             {/* 1st section: Home */}
-            <section className={` px-4 pt-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}>
-                
+            {/* <section className={` px-4 pt-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}> */}
+            <section className={` px-4 pt-12 bg-linear-to-l bg-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}>
                 <div className='relative'>
-                    <h1 className='text-3xl text-[#F9FBFA] font-semibold text-start pt-5'>The Operating System For Modern Creators.</h1>
+                    <h1 className='text-3xl text-[#F9FBFA] font-bold  text-start py-5'>The Operating System For Modern Creators.</h1>
                     {/* glow divs */}
                     {/* <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/90 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 right-0 w-20 h-40 bg-white/90 z-0 blur-[70px] pointer-events-none' />
@@ -176,7 +176,7 @@ function LandingPage() {
                 </div>
 
                 <div className='relative grid place-items-center'>
-                    <p className='text-xl text-[#F9FBFA] font-normal text-start'>Creatorum is a creator-centric platform that helps you turn your content and audience into income, through product reselling, brand deals, and clear performance insights, all from one place.</p>
+                    <p className='text-xl text-[#F9FBFA] font-semibold text-start'>Creatorum is a creator-centric platform that helps you turn your content and audience into income, through product reselling, brand deals, and clear performance insights, all from one place.</p>
                     {/* glow divs */}
                     {/* <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/100 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 left-0 w-20 h-40 bg-white/90 z-0 blur-[70px] pointer-events-none' />
@@ -307,11 +307,12 @@ function LandingPage() {
        
             {/* 4th section: Features */}
             <section 
-                className='relative px-4 py-12 min-h-screen'
+                // className='relative px-4 py-12 min-h-screen'
+                className='relative px-4 py-12'
                 ref={featuresRef}
             >
-                <div className='absolute inset-0 bg-linear-to-b [clip-path:ellipse(70%_20%_at_50%_0%)] z-10' />
-                <div className='relative z-10 top-0 flex flex-col items-center justify-between gap-y-20'>
+                <div className='absolute inset-0 bg-linear-to-b' />
+                <div className='relative z-10 top-0 flex flex-col items-center justify-between gap-y-10'>
                     <p className='text-[#2C2C2C] font-bold text-xl' >Built with Creators</p>
                     <p className='text-lg'>Creatorum is being developed closely with creators to ensure the tools solve real problems, not imagined ones. Early users help shape the platform from day one.</p>
                     <StackedCarousel />
