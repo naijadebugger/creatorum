@@ -8,6 +8,13 @@ import Features from "../pages/Features";
 import Benefits from "../pages/Benefits";
 import AboutUs from "../pages/AboutUs";
 import UserProfile from "../pages/UserProfile";
+import AudienceView from '../pages/AudienceView/AudienceView'
+// import AudienceViewProductDetails from '../pages/AudienceView/components/cards/digital/DigitalDetails'
+import DigitalDetails from '../pages/AudienceView/components/cards/digital/DigitalDetails'
+import ProductsDetails from '../pages/AudienceView/components/cards/products/ProductsDetails'
+
+import ProductsCard from "../pages/AudienceView/components/cards/products/ProductsCard";
+// AudienceViewProductDetails
 // import 
 
 const router = createBrowserRouter([
@@ -27,7 +34,6 @@ const router = createBrowserRouter([
             { index:true, element: <LandingPage /> },
             // { index: true, element: <Home/> },
             { path: "home", element: <Home/> },
-            // { path: ":slug", element: <ProductDetails/> },
             { path: "sign-up", element: <SignUp/>},
             { path: "about-us", element: <AboutUs /> },
             // { path: "categories", element: <Categories/> },
@@ -35,6 +41,9 @@ const router = createBrowserRouter([
             { path: "user-profile", element: <UserProfile/>},
             { path: "features", element: <Features />},
             { path: "benefits", element: <Benefits />},
+            { path: "audience-view", element: <AudienceView />},
+            { path: "audience-view/gadgets-and-things/digital/:slug", element: <DigitalDetails/> },
+            { path: "audience-view/gadgets-and-things/products/:slug", element: <ProductsDetails /> },
         ]
     },
 ]);

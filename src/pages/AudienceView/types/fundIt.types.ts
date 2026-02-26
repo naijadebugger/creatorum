@@ -1,0 +1,1 @@
+// Fund IT tab specific type alias

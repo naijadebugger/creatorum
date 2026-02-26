@@ -22,6 +22,8 @@ import Footer from '../ui/Footer.js'
 // import ScrollLinked from '../ui/ScrollLinked.js'
 import AnimatedFeatureCard from '../features/AnimatedFeatureCard.js'
 import WaitList from '../ui/WaitList.js'
+import ValueComparisonStack from '../ui/ValueComparisonStack.js'
+import CreatorCatalog from '../ui/CreatorCatalog.js'
 
 // Use the snap-always utility together with the snap-mandatory utility to force a snap container to always stop on an element before the user can continue scrolling to the next item:
 
@@ -165,10 +167,10 @@ function LandingPage() {
         <div className="relative h-screen overflow-y-scroll overflow-x-hidden w-full">
             {/* i'll probably move this <section> to be a component */}
             {/* 1st section: Home */}
-            {/* <section className={` px-4 pt-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}> */}
-            <section className={` px-4 pt-12 bg-linear-to-l bg-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}>
+            <section className={` px-4 pt-12 bg-linear-to-b from-[#1A4C3A] to-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}>
+            {/* <section className={` px-4 pt-12 bg-linear-to-l bg-[#38E5A6] grid place-items-center min-h-screen ` } ref={homeRef}> */}
                 <div className='relative'>
-                    <h1 className='text-3xl text-[#F9FBFA] font-bold  text-start py-5'>The Operating System For Modern Creators.</h1>
+                    <h1 className='text-3xl text-[#F9FBFA] font-bold  text-start pt-5'>Everything You Need to Earn Online — in One Place</h1>
                     {/* glow divs */}
                     {/* <div className='rounded-full  absolute top-0 right-0 w-16 h-16 bg-white/90 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 right-0 w-20 h-40 bg-white/90 z-0 blur-[70px] pointer-events-none' />
@@ -176,7 +178,8 @@ function LandingPage() {
                 </div>
 
                 <div className='relative grid place-items-center'>
-                    <p className='text-xl text-[#F9FBFA] font-semibold text-start'>Creatorum is a creator-centric platform that helps you turn your content and audience into income, through product reselling, brand deals, and clear performance insights, all from one place.</p>
+                    <p className='text-xl text-[#F9FBFA] font-semibold text-start'>Creatorum is the best way for all creators to make stable income online. 
+Make all kinds of sales, track performance across all social media platforms, and collaborate with brands and agencies — all in one platform.</p>
                     {/* glow divs */}
                     {/* <div className='rounded-full  absolute top-0 left-0 w-16 h-16 bg-white/100 z-50 blur-2xl' /> */}
                     <div className='rounded-full absolute top-0 left-0 w-20 h-40 bg-white/90 z-0 blur-[70px] pointer-events-none' />
@@ -223,12 +226,13 @@ function LandingPage() {
         
             {/* 2nd section: About US */}
             <section 
-                className={' px-4 py-20 bg-[#38E5A6] grid place-items-center gap-y-10 min-h-screen '}
+                // className={' px-4 py-20 bg-[#38E5A6] grid place-items-center gap-y-10 min-h-screen '}
+                className={' px-4 py- bg-[#38E5A6] grid place-items-center gap-y-10 min-h-screen '}
                 ref={aboutUsRef}
             >
             
                 <div className='relative'>
-                    <p className='text-xl text-[#F9FBFA] font-bold'>Everything you need in one place</p>
+                    <p className='text-xl font-bold'>Everything you need in one place</p>
                     {/* glow divs */}
                     <div className='rounded-full absolute top-0 right-0 w-40 h-30 bg-white/90 z-0 blur-[70px] pointer-events-none' />
                 </div>
@@ -257,14 +261,45 @@ function LandingPage() {
 
                 </div>
             </section>
+
+            {/* <section className="flex flex-col items-center rounded-3xl w-80"> */}
+                {/* <ValueComparisonStack /> */}
+            {/* </section> */}
+            
+            <section className="bg-[#38E5A6] bg-inheri h-400px px-4 pb-10 grid place-items-center">
+                <div className='space-y-5 text-lg'>
+                <p className='font-bold text-[#2C2C2C] text-xl text-center'>A Better Solution for You</p>
+                <p className='text-left'>One platform — instead of 10+ tools. Creators, brands, and sellers run everything inside Creatorum.</p>
+                </div>
+                <ValueComparisonStack />
+                <div className='space-y-5  text-lg'>
+                    <p className='font-bold text-[#2C2C2C] text-center text-xl'>The Problem Today</p>
+                    <div className='space-y-1 text-left'>
+                        <p>Everything is fragmented.</p>
+                        <p>Creatorum Solves It by moving the right products through the right creators — to the right audiences — using intelligence designed to maximize revenue, trust, and customer satisfaction for everyone involved.</p>
+                        <p>Instead of Managing Tools</p>
+                        <p>Run a Commerce Engine with Creatorum.</p>
+                    </div>
+                </div>
+                <p>
+ 
+
+
+
+
+
+
+
+                </p>
+            </section>
          
             {/* 3rd section: Benefits  */}
             {/* <section className='relative px-4 py-12 min-h-screen  snap-always'> */}
             <section 
-                className='relative min-h-screen  bg-white py-10 grid place-items-center'
+                className='relative min-h-scren  bg-white py-12 grid place-items-center'
                 ref={benefitsRef}
             >   
-                <p className='absolute top-0 font-bold text-[#2C2C2C] text-xl z-50'>Designed to work for YOU!</p>
+                <p className='absolute top-0 font-bold text-[#2C2C2C] text-xl z-50 '>Designed to work for YOU!</p>
                     
                 <div className='absolute inset-0 bg-linear-to-b to-white from-[#38E5A6] [clip-path:ellipse(140%_50%_at_50%_0%)] z-10' />
                     {/* <p className=' font-bold text-[#2C2C2C] text-xl px-2 mb-4 z-50'>Designed to 
@@ -304,6 +339,10 @@ function LandingPage() {
                     </div>
                 </div>
             </section>  
+
+            <section className=' px-4'>
+                <CreatorCatalog />
+            </section>
        
             {/* 4th section: Features */}
             <section 
@@ -318,6 +357,15 @@ function LandingPage() {
                     <StackedCarousel />
                 </div>
             </section>
+
+            <div className='px-4 pb-8 space-y-3'>
+                <p className='text-[#2C2C2C] font-bold text-xl text-center'>Seamless Integrations</p>
+                <div className='space-y-1'>
+                    <p>Creatorum smoothly integrates payments systems, social platforms, logistics, and security together.</p>
+
+                    <p>Accept and receive payments in local currencies worldwide, connect your social accounts to sync audience data and track performance, ensure reliable shipping and fulfillment through trusted logistics partners, turn sales and engagement data into actionable insights, and keep all transactions and user data secure — all in one place, effortlessly.</p>
+                </div>
+            </div>
 
 
             {/* 5th section section: FAQs */}
