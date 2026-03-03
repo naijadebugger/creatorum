@@ -35,10 +35,13 @@ interface FormErrors {
 }
 
 interface FormDataState {
-  fullName: string;
+  // fullName: string;
+  fullName?: string;
   email: string;
   joiningAs: string;
   purpose: string;
+
+  pickupDestination?: string;
 }
 
 interface CustomSelectProps {
@@ -173,10 +176,12 @@ function Form() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const isFormValid = 
-    formData.fullName.trim() !== '' &&
+    formData.fullName?.trim() !== '' &&
+    // if(formData.fullName.trim)/
     formData.email.trim() !== '' &&
     formData.joiningAs !== '' &&
     formData.purpose !== '' &&
+    formData.pickupDestination?.trim() !== ''
     Object.keys(errors).length === 0;
 
   const hasAnyInput = Object.values(formData).some(value => value.trim() !== '');

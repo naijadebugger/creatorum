@@ -8,7 +8,11 @@
   import SearchBar from '../ui/SearchBar.js'
   // import { type GadgetsAndThingsProductsAlias } from '../../types/products.types.js'
 
-  console.log("gadgetsAndThingsProducts", gadgetsAndThingsProducts)
+  console.log("gadgetsAndThingsProducts", gadgetsAndThingsProducts);
+
+  interface ProductsTabProps {
+    activeTab: string;
+}
 
   function ProductsTab() {
 

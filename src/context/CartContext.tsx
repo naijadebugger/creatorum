@@ -1,8 +1,52 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react'
+import { type GadgetsAndThingsProductsAlias } from '../../src/pages/AudienceView/types/index.js'
 
-// this is a container that will hold some shared data: cart items, addToCart function
-// right now the container is empty
-export const CartContext = createContext(null);
+export interface CartItem {
+    // productDetails: any; 
+    productDetails: GadgetsAndThingsProductsAlias;
+    productTotal: number;
+    productAddedToCart: boolean;
+    productSize: number | string;
+    productColor: string;
+    currProduct: any;
+    // productDiscountAmount?: number;
+    productDiscountAmount?: number | undefined;
+    updatedProductPrice: number;
+}
+
+// export interface CartContextType {
+// interface CartContextType {
+//     cart: any[]; 
+//     cartTotal: number;
+//     addToCart: (item: any) => void;
+//     removeFromCart: (item: any) => void;
+// }
+
+interface CartContextType {
+    cart: CartItem[];
+    cartTotal: number;
+    isAddedToCart: boolean; // if the cart is empty
+    setIsAddedToCart: (val: boolean) => void; // empties or populates the cart
+    // checks if type signature matches what's used in the function it is called
+    addToCart: (params: AddToCartParams) => void; 
+    removeFromCart: (product: any) => void;
+    clearCart: () => void;
+}
+
+// arguments for the addToCart btn
+//  this info will be presented on the cart page
+interface AddToCartParams {
+    newProductDetails: any;
+    newProductTotal: number;
+    newProductSize: number | string;
+    newProductColor: string;
+    newCurrProduct: any;
+    discountAmount?: number;
+    productPrice: number;
+}
+
+// export const CartContext = createContext(null);
+export const CartContext = createContext<CartContextType | null>(null);
 
 // export function CartProvider({ children }: ReactNode ){
 export function CartProvider({ children }: { children: ReactNode } ){
@@ -18,7 +62,6 @@ export function CartProvider({ children }: { children: ReactNode } ){
     // const [cart, setCart] = useState([]);
     // const [cartArr, setCartArr] = useState([]);
     const [cart, setCart] = useState(() => {
-        // Lol what if i wrote this instead ????
         // const saved = localStorage.getItem("cart");
         try{
             const saved = localStorage.getItem("cart");
@@ -36,71 +79,53 @@ export function CartProvider({ children }: { children: ReactNode } ){
     console.log("cart", cart)
 
     
-    
-    // useState keeps track of cart items 
-    // setCart updates the cart when you add an item 
-    // addToCart adds a product to cart
-    /* useCallback ensures the addToCart function reference doesn't change unnecessarily.
-        ensures the addToCart function doesn't get recreated on every render, which helps performance if passed too many times
+    const addToCart = ({
+    newProductDetails, 
+    newProductTotal, 
+    newProductSize, 
+    newProductColor, 
+    newCurrProduct, 
+    discountAmount, 
+    productPrice
+}: AddToCartParams) => {
 
-    */
-    // value = {{ cart, addToCart }} ... now every child can read the cart and add call addToCart
-
-    interface AddToCart {
-        newProductDetails: string;
-        newProductTotal: number;
-        newProductSize: number;
-        newProductColor: string;
-        newCurrProduct: string;
-        discountAmount?: number; // some products don't have a discounted price
-        productPrice: number;
-
-    }
-    
-    const addToCart = ({newProductDetails, newProductTotal, newProductSize, newProductColor, newCurrProduct, discountAmount, productPrice} : AddToCart) => {
-
-        const cartItem = {
-            productDetails: newProductDetails,
-            productTotal: newProductTotal,
-            productAddedToCart: true,
-            productSize: newProductSize,
-            productColor: newProductColor,
-            currProduct: newCurrProduct,
-            productDiscountAmount: discountAmount,
-            updatedProductPrice: productPrice
-        };
-        
-        setCart((prevCart) => {
-            if(!Array.isArray(prevCart)) return [cartItem];
-            return [...prevCart, cartItem];
-        });
-        //console.log("cart", cart);
+    const cartItem: CartItem = {
+        productDetails: newProductDetails,
+        productTotal: newProductTotal,
+        productAddedToCart: true,
+        productSize: newProductSize,
+        productColor: newProductColor,
+        currProduct: newCurrProduct,
+        productDiscountAmount: discountAmount,
+        updatedProductPrice: productPrice
     };
+    
+    setCart((prevCart) => [...prevCart, cartItem]);
+    
+    setCartTotal((prev: number) => prev + productPrice); // updates the total price whenever an item is added
+};
 
     const clearCart = () => {
-        if(!cart.length) return //console.log("cart is already empty");
+        if(!cart.length) return console.log("cart is already empty");
         setCart([]);
         setCartTotal(0);
     };
 
-    const removeFromCart = (product) => {
-        //console.log(product)
+    const removeFromCart = (product: CartItem) => {
+        console.log("product", product)
         setCart((prevCart) => {
             const filtered = prevCart.filter((c) =>
                 product.productDetails.slug !== c.productDetails.slug
             )
-            //console.log("filter: ", filtered);
+            //console.log("filtered: ", filtered);
             return filtered;
         })
 
-        // update cartTotal
-        setCartTotal((prevCartTotal) => {
+        setCartTotal((prevCartTotal: number) => {
             const newCartTotal = prevCartTotal - product.productTotal;
-
             return newCartTotal;
         })
     };
-
     // setCartTotal((prevCartTotal) => prevCartTotal + productTotal);
         
     useEffect(() => {
@@ -155,6 +180,14 @@ export function CartProvider({ children }: { children: ReactNode } ){
     );
 }
 
-export function useCart(){
-    return useContext(CartContext);
-}
+// export function useCart(){
+// return useContext(CartContext);
+
+// verifies the context is not null before returning it
+export const useCart = () => {
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error("useCart must be used within a CartProvider");
+  }
+  return context; // TS now knows 'context' is CartContextType (not null)
+};

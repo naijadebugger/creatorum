@@ -266,7 +266,7 @@ Make all kinds of sales, track performance across all social media platforms, an
                 {/* <ValueComparisonStack /> */}
             {/* </section> */}
             
-            <section className="bg-[#38E5A6] bg-inheri h-400px px-4 pb-10 grid place-items-center">
+            {/* <section className="bg-[#38E5A6] bg-inheri h-400px px-4 pb-10 grid place-items-center">
                 <div className='space-y-5 text-lg'>
                 <p className='font-bold text-[#2C2C2C] text-xl text-center'>A Better Solution for You</p>
                 <p className='text-left'>One platform — instead of 10+ tools. Creators, brands, and sellers run everything inside Creatorum.</p>
@@ -292,7 +292,7 @@ Make all kinds of sales, track performance across all social media platforms, an
 
                 </p>
             </section>
-         
+          */}
             {/* 3rd section: Benefits  */}
             {/* <section className='relative px-4 py-12 min-h-screen  snap-always'> */}
             <section 

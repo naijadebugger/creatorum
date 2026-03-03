@@ -1,95 +1,228 @@
 import React from 'react'
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { gadgetsAndThingsProducts } from '../../../data/gadgets-and-things.js';
+// import { KeySpecifications } from '../../../types/products.types.js';
+  import {type GadgetsAndThingsProductsAlias } from '../../../types/index.js';
+
 import { useCart } from '../../../../../context/CartContext.js';
+import Header from '../../ui/Header.js';
 
 function ProductsDetails() {
   let params = useParams()  
   let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
+  const discountAmount = 0;
   console.log(productDetails)
 
-  const { cart } = useCart();
+  const { cart, addToCart, removeFromCart } = useCart();
 
-  const handleDecreaseQtn = () => {
+  const [productTotal, setProductTotal] = React.useState(1);
+  const [outfitSize, setOutfitSize] = React.useState("M"); 
+  const [outfitColor, setOutfitColor] = React.useState("Space Gray");
 
-  };
 
-  const handleIncreaseQtn = () => {
 
-  };
+  // check if item is in cart
+  const isCurrProductAddedToCart = cart.some(item => item.productDetails?.slug === productDetails?.slug);
+
+  const cardBtnStyling = 'px-8 bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
+
+  const formatPrice = (price?: number) => {
+    if (price === undefined) return "Price on Request";
+    return `NGN ${price.toLocaleString()}.00`;
+  }
 
   const handleAddToCart = () => {
+    if (!productDetails) return;
 
+    addToCart({
+      newProductDetails: productDetails,
+      newProductTotal: productTotal,
+      newProductSize: outfitSize,
+      newProductColor: outfitColor,
+      newCurrProduct: productDetails,
+      discountAmount: 0,
+      productPrice: productDetails.price // Use the actual price from data
+    });
   }
+
+  // const { cart } = useCart();
+  // const { isAddedToCart, setIsAddedToCart, cart, setCart, cartTotal, setCartTotal,addToCart } = useCart();
+  // const { isAddedToCart, setIsAddedToCart, cart, setCart, cartTotal, setCartTotal, addToCart, removeFromCart} = useCart();
+
+  
+
+  // let isCurrProductAddedToCart = false;
+  // for (let i = 0; i < cart.length; i++) {
+  //   // if(cart[i].productDetails.slug === productDetails!.slug){
+  //   if(productDetails !== undefined && cart[i]?.productDetails.slug === productDetails.slug){ // handles if productDetails is undefined
+  //       // isCurrProductAddedToCart = cart[i]?.productAddedToCart ;
+  //       // if(cart[i]?.productAddedToCart !== undefined){
+  //       //   isCurrProductAddedToCart = cart[i]?.productAddedToCart ;
+  //       // }
+
+  //             // This will always be true or false. No undefined allowed.
+  //     const isCurrProductAddedToCart: boolean = cart.some(
+  //         (item) => item.productDetails?.slug === productDetails?.slug
+  //     );
+  //   }
+  // }
+
+
+  const handleIncreaseQtn = () => {
+    if(isCurrProductAddedToCart) return;
+    setProductTotal((prev) => prev + 1)
+  };
+
+  const handleDecreaseQtn = () => {
+    if(productTotal > 1 && !isCurrProductAddedToCart){
+      setProductTotal(prev => prev - 1);
+    }
+  };
+
+//   interface productDetails {
+//     id: number;
+//     slug: string;
+//     title: string;
+//     images: string[];
+//     price: number;
+//     description: string;
+//     keySpecifications: [
+//         processor: string;
+//         display?: never;
+//         memory?: never;
+//         storage?: never;
+//         battery?: never;
+//         camera?: never;
+//         weight?: never;
+//         colorOptions?: never;
+//     } | {
+//         display: string;
+//         processor?: never;
+//         memory?: never;
+//         storage?: never;
+//         battery?: never;
+//         camera?: never;
+//         weight?: never;
+//         colorOptions?: never;
+//     } | {
+//         memory: string;
+//         processor?: never;
+//         display?: never;
+//         storage?: never;
+//         battery?: never;
+//         camera?: never;
+//         weight?: never;
+//         colorOptions?: never;
+//     } | {
+//         storage: string;
+//         processor?: never;
+//         display?: never;
+//         memory?: never;
+//         battery?: never;
+//         camera?: never;
+//         weight?: never;
+//         colorOptions?: never;
+  
+//     })[];
+//     safetyTips: string;
+//     dateReleased: string;
+//     displayName: string;
+// } | undefined
+
+  // const handleAddToCart = <T>(arg as GadgetsAndThingsProductsAlias[]) => {
+  //   // if (!productTotal?productDetails > 0) return;
+  //   // productDetails
+  //   // setCurrProduct(productDetails);
+  //   // setCartTotal((prevCartTotal) => prevCartTotal + productTotal);
+  //   addToCart(productDetails, productTotal, outfitSize, outfitColor, currProduct, discountAmount, newPrice)
+  // };
 
   return (
     <div className='p-4 '>
       {/* header */}
-      <div className='flex w-full justify-between items-center px-6 py-4'>
-          <button onClick={() => console.log("go back")}>
-          {/* back arrow icon  */}
-          <svg width="26" height="23" viewBox="0 0 26 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M0.43934 9.98528C-0.146447 10.5711 -0.146447 11.5208 0.43934 12.1066L9.98528 21.6525C10.5711 22.2383 11.5208 22.2383 12.1066 21.6525C12.6924 21.0668 12.6924 20.117 12.1066 19.5312L3.62132 11.0459L12.1066 2.56066C12.6924 1.97487 12.6924 1.02513 12.1066 0.439339C11.5208 -0.146448 10.5711 -0.146448 9.98528 0.439339L0.43934 9.98528ZM24.5 12.5459H26V9.54594H24.5V11.0459V12.5459ZM1.5 11.0459V12.5459H24.5V11.0459V9.54594H1.5V11.0459Z" fill="#2C2C2C"/>
-          </svg>
-          </button>
+     <Header headerTitle=''/>
 
-          <div className='flex gap-x-3'>
-            <button>
-              {/* share icon */}
-              <svg width="21" height="23" viewBox="0 0 21 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6.84 12.76L13.67 16.74M13.66 5.76L6.84 9.74M19.25 4.25C19.25 5.90685 17.9069 7.25 16.25 7.25C14.5931 7.25 13.25 5.90685 13.25 4.25C13.25 2.59315 14.5931 1.25 16.25 1.25C17.9069 1.25 19.25 2.59315 19.25 4.25ZM7.25 11.25C7.25 12.9069 5.90685 14.25 4.25 14.25C2.59315 14.25 1.25 12.9069 1.25 11.25C1.25 9.59315 2.59315 8.25 4.25 8.25C5.90685 8.25 7.25 9.59315 7.25 11.25ZM19.25 18.25C19.25 19.9069 17.9069 21.25 16.25 21.25C14.5931 21.25 13.25 19.9069 13.25 18.25C13.25 16.5931 14.5931 15.25 16.25 15.25C17.9069 15.25 19.25 16.5931 19.25 18.25Z" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-
-          <button>
-              {/* cart icon */}
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g clip-path="url(#clip0_796_3023)">
-              <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6M10 21C10 21.5523 9.55228 22 9 22C8.44772 22 8 21.5523 8 21C8 20.4477 8.44772 20 9 20C9.55228 20 10 20.4477 10 21ZM21 21C21 21.5523 20.5523 22 20 22C19.4477 22 19 21.5523 19 21C19 20.4477 19.4477 20 20 20C20.5523 20 21 20.4477 21 21Z" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <defs>
-              <clipPath id="clip0_796_3023">
-              <rect width="24" height="24" fill="white"/>
-              </clipPath>
-              </defs>
-              </svg>
-          </button>
-          </div>
-      </div>
-
-      <div>
+      <div className='space-x-3'>
         {/* <img
           src={productDetails?.images[0]} 
           alt={productDetails?.title} 
           className='size-full'
           /> */}
 
-        <div className=''>
-          {productDetails?.images.map(image => 
-            <div key={image} className='flex w-full'>
+        <div className=' space-y-2'>
+          <section className='flex'>
+            {productDetails?.images.map(image => 
+          <div key={image} className='flex w-full'>
               <img 
                 src={image}
                 alt={productDetails?.title}
                 // className='size-full'
-                className='size-full'
+                className='w-full h-60'
               />
-
-              </div>
-              )}
-
-            <p>{productDetails?.displayName}</p>
-
-            <div className='flex gap-x-4 mt-3 '>
-              <button onClick={handleDecreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>-</button>
-              <button onClick={handleIncreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>+</button>
             </div>
+          )}
+          </section>
 
-            {/* <button onClick={() => handleAddToCart(productDetails)}>Add to Cart</button> */}
+          <p>{productDetails?.displayName}</p>
+          {/* i have a get the dateReleased */}
+          <p>4 months ago</p>
 
-        </div>
+          <section className='flex gap-x-4 mt-3 items-center'>
+            <button onClick={handleDecreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>-</button>
+            <p>{productTotal}</p>
+            <button onClick={handleIncreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>+</button>
+          </section>
+
+          <p className='font-bold text-3xl'>{formatPrice(productDetails?.price)}</p>
+
+          <section>
+            <p className='text-[#1F7F5C]'>Description</p>
+            <p>{productDetails?.description}</p>
+          </section>
+
+          <section>
+            <p className='text-[#1F7F5C]'>Key Specifications</p>
+            {/* <p>{productDetails?.keySpecifications}</p> */}
+          </section>
+          
+          <section>
+            <p className='text-[#1F7F5C]'>Safety Tips</p>
+            <p>{productDetails?.safetyTips}</p>
+          </section>
+
+          <section className='space-x-2'>
+            {isCurrProductAddedToCart ? (
+            <button 
+              className="bg-gray-300 text-white py-2 rounded-full px-10 cursor-pointer" 
+              disabled
+            >
+              Already in Cart
+            </button>
+          ) : (
+          <button 
+            className=" border-green-500 border px-10 py-2 rounded-full cursor-pointer" 
+            onClick={handleAddToCart}
+          >
+            Add to Cart
+          </button>
+        )}
+
+        {/* <button className='bg-green-500  px-10 py-2 rounded-full cursor-pointer'>Buy Now</button> */}
+        <button className={cardBtnStyling}>Buy Now</button>
+      </section>
+      
+
+          
+        {/* <button className="bg-green-500 text-white p-3 rounded-lg" onClick={handleAddToCart}>Add to Cart</button> */}
+
+      </div>
       </div>
     </div>
   )
 }
 
+
+// }
 export default ProductsDetails
+
+ 

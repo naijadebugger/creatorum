@@ -9,14 +9,17 @@ import DigitalTab from './components/tabs/DigitalTab.js'
 import LinksTab from './components/tabs/LinksTab.js'
 import FundItTab from './components/tabs/FundItTab.js'
 import ProductsTab from './components/tabs/ProductsTab.js'
+import { useTab } from './context/TabContext.js'
 
 function AudienceView() {
+    const { activeTab,setActiveTab } = useTab();
+    
     // interface ActiveTab {
     //     tab :
     // }
     // const [ aciveTab, setActiveTab ] = useState<string>("digital")
     // const [ activeTab, setActiveTab ] = useState<"digital" | "products" | "fundIt" | "links" >("digital");
-    const [ activeTab, setActiveTab ] = useState<"digital" | "products" | "fundIt" | "links" >("products");
+    // const [ activeTab, setActiveTab ] = useState<"digital" | "products" | "fundIt" | "links" >("products");
 
     const renderTab = () => {
         switch (activeTab) {
@@ -29,8 +32,11 @@ function AudienceView() {
             case "products":
                 return <ProductsTab />
 
-            default :
-                return <DigitalTab />
+            case "digital":
+                return <DigitalTab/>
+            default: 
+
+            return <h1>TabNotFound</h1>
         }
     }
 
