@@ -1,29 +1,35 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useTab } from '../../context/TabContext.js'; // maybe use this to manage which component as which Form field
 // import { supabase } from '../../lib/supabaseClient.js';
 // import Socials from './Socials.js';
 
 // const cardBtnStyling = 'bg-green-300 px-6 py-1 rounded-xl';
 const cardBtnStyling = 'bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
 
-interface FormProps {
-  // handleJoinForm: () => void;
-  onClose: () => void;
-}
+// interface FormProps {
+//   // handleJoinForm: () => void;
+//   onClose: () => void;
+// }
 
+// this is for the inputs that DO NOT multiple options to select from
 interface InputFieldsetAttributes {
   id: string;
-  label: string;
+  // label: string;
+  label?: string;
   type: "text" | "email";
   placeholder?: string | undefined;
   required?: boolean | undefined;
   name: string;
   validation?: ((value: string) => string | null) | undefined;
+  isComponentVisible: boolean; // determines if this field will be rendered on the browser
 }
 
+// this is for the inputs that have multiple options to select from
 interface SelectFieldsetAttributes {
   id: string;
   name: string;
   label: string;
+  // label?: string;
   placeholder: string;
   required?: boolean | undefined;
 }
@@ -36,12 +42,12 @@ interface FormErrors {
 
 interface FormDataState {
   // fullName: string;
-  fullName?: string;
+  fullName?: string; // checkout page doesn't include this field
   email: string;
   joiningAs: string;
   purpose: string;
 
-  pickupDestination?: string;
+  pickupDestination?: string; // for only the checkout page
 }
 
 interface CustomSelectProps {
@@ -115,28 +121,11 @@ function CustomSelect({
           <path d="M1 1.5L6 6.5L11 1.5" stroke="#C4C4C4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
-{/*       
-      {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-lg max-h-60 overflow-y-auto z-50 border border-[#E5E5E5]">
-          {options.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() => handleSelect(option.value)}
-              className={`w-full text-left px-4 py-3 hover:bg-[#F9FBFA] transition-colors ${
-                value === option.value ? 'bg-[#F9FBFA] text-[#1F7F5C]' : 'text-[#2C2C2C]'
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      )} */}
     </div>
   );
 }
 
-// Validation functions
+// validation functions
 const validateFullName = (value: string): string | null => {
   if (!value.trim()) {
     return 'Full name is required';
@@ -158,15 +147,36 @@ const validateEmail = (value: string): string | null => {
   return null;
 };
 
+const validatePickupDestination = (value: string): string | null => {
+  // i'll still add more validation depending on what the goal is 
+  if(!value.trim()){
+    return "Pickup Destination is required";
+
+  }
+  return null
+
+}
+
 // function Form({ handleJoinForm }: FormProps) {
 // function Form({ onClose }: FormProps) {
-function Form() {
+
+interface FormProps {
+  // field: string;
+  isEmailVisible: boolean;
+  // isFullName: boolean; // every component that requires this form has this field already
+  isPickupDestinationVisible: boolean;
+  submitBtnTitle?: string;
+}
+function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: FormProps) {
+  const { activeTab } = useTab();
 
   const [formData, setFormData] = useState<FormDataState>({
     fullName: '',
     email: '',
     joiningAs: '',
-    purpose: ''
+    purpose: '',
+    
+    pickupDestination: '',
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -176,13 +186,13 @@ function Form() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const isFormValid = 
-    formData.fullName?.trim() !== '' &&
-    // if(formData.fullName.trim)/
-    formData.email.trim() !== '' &&
-    formData.joiningAs !== '' &&
-    formData.purpose !== '' &&
-    formData.pickupDestination?.trim() !== ''
-    Object.keys(errors).length === 0;
+  formData.fullName?.trim() !== '' &&
+  // if(formData.fullName.trim)/
+  formData.email.trim() !== '' &&
+  formData.joiningAs !== '' &&
+  formData.purpose !== '' &&
+  formData.pickupDestination?.trim() !== ''
+  Object.keys(errors).length === 0;
 
   const hasAnyInput = Object.values(formData).some(value => value.trim() !== '');
 
@@ -194,7 +204,9 @@ function Form() {
       type: "text",
       placeholder: "Enter Full Name",
       required: true,
-      validation: validateFullName
+      validation: validateFullName,
+      isComponentVisible: true, // always true because this field appears everywhere the Form is used
+      
     },
     {
       id: "email",
@@ -203,7 +215,20 @@ function Form() {
       type: "email",
       placeholder: "Enter Email Address",
       required: true,
-      validation: validateEmail
+      validation: validateEmail,
+      isComponentVisible: isEmailVisible // this field is only visible in the Digital Tab Form
+
+    },
+
+    // this field is optional, only shows in checkout page
+    {
+      id: "pickupDestination",
+      name: "pickupDestination",
+      type: "text",
+      placeholder: "Pickup Destination",
+      required: true,
+      validation: validatePickupDestination,
+      isComponentVisible: isPickupDestinationVisible, // this field is only visible in the Form in the  checkout page in Products Tab
     }
   ];
 
@@ -254,67 +279,6 @@ function Form() {
     setFocusedField(fieldName);
   };
 
-//   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-//     e.preventDefault();
-    
-//     setTouched({
-//       fullName: true,
-//       email: true,
-//       joiningAs: true,
-//       purpose: true
-//     });
-
-//     const newErrors: FormErrors = {};
-    
-//     inputFieldsetAttributes.forEach(field => {
-//       if (field.validation) {
-//         const error = field.validation(formData[field.name as keyof FormDataState]);
-//         if (error) {
-//           newErrors[field.name] = error;
-//         }
-//       }
-//     });
-
-//     if (!formData.joiningAs) {
-//       newErrors.joiningAs = 'Please select an option';
-//     }
-//     if (!formData.purpose) {
-//       newErrors.purpose = 'Please select an option';
-//     }
-
-//     setErrors(newErrors);
-
-//     if (Object.keys(newErrors).length === 0) {
-//       setIsSubmitting(true);
-//       try {
-//         // await new Promise(resolve => setTimeout(resolve, 1000));
-//         // console.log('Form submitted:', formData);
-//             const { error } = await supabase
-//       .from('creatorum_launch_Form')
-//       .insert({
-//         full_name: formData.fullName,
-//         email: formData.email,
-//         joining_as: formData.joiningAs,
-//         purpose: formData.purpose,
-//       });
-
-//     if (error) {
-//       console.error(error);
-//       throw error;
-//     }
-//       setIsSuccess(true);
-
-//       setTimeout(() => {
-//         onClose();
-//       }, 2500);
-//       } catch (error) {
-//         console.error('Submission error:', error);
-//       } finally {
-//         setIsSubmitting(false);
-//       }
-//     }
-//   };
-
   const getFieldsetClassName = (fieldName: string) => {
     const isFocused = focusedField === fieldName;
     const hasValue = formData[fieldName as keyof FormDataState];
@@ -355,7 +319,9 @@ function Form() {
         // <form className='flex flex-col gap-y-5' onSubmit={handleSubmit}>
         <form className='flex flex-col gap-y-5'>
           {inputFieldsetAttributes.map(inputAttribute => (
-            <div key={inputAttribute.id}>
+            <>
+              {inputAttribute.isComponentVisible && (
+                <div key={inputAttribute.id}>
               <fieldset 
                 className={getFieldsetClassName(inputAttribute.name)}
                 style={
@@ -388,22 +354,30 @@ function Form() {
                 <p className="text-red-500 text-xs mt-1 px-4">{errors[inputAttribute.name]}</p>
               )}
             </div>
+              )} 
+            </>
           ))}
 
 
-
-          <button 
-            type='submit' 
-            disabled={!isFormValid || isSubmitting}
-            // className={`px-4 py-3 w-full rounded-full transition-all duration-200 ${
-            //   isFormValid && !isSubmitting
-            //     ? 'bg-[#2C2C2C] text-white cursor-pointer hover:bg-[#1a1a1a]' 
-            //     : 'bg-[#2C2C2C] text-[#FFFFFF80] cursor-not-allowed'
-            // }`}
-            className={cardBtnStyling}
-          >
-            {isSubmitting ? 'Saving...' : 'Sign Up Here!'}
-          </button>
+          {/* {inputFieldsetAttributes.some(inputFieldsetAttribute => inputFieldsetAttribute." && ( */}
+          {/* submit btb is not visible in checkout page of audience view */}
+          {(isPickupDestinationVisible && isEmailVisible )&& (
+            <>
+              <button 
+              type='submit' 
+              disabled={!isFormValid || isSubmitting}
+              // className={`px-4 py-3 w-full rounded-full transition-all duration-200 ${
+              //   isFormValid && !isSubmitting
+              //     ? 'bg-[#2C2C2C] text-white cursor-pointer hover:bg-[#1a1a1a]' 
+              //     : 'bg-[#2C2C2C] text-[#FFFFFF80] cursor-not-allowed'
+              // }`}
+              className={cardBtnStyling}
+            >
+              {/* {isSubmitting ? 'Saving...' : 'Sign Up Here!'} */}
+              {isSubmitting ? 'Saving...' : submitBtnTitle}
+            </button>
+            </>
+          )}
         </form>
       )}
 

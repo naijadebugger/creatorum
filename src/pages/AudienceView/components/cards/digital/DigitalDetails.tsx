@@ -2,13 +2,12 @@ import React from 'react'
 import { useParams } from "react-router-dom";
 import { gadgetsAndThingsDigital } from '../../../data/gadgets-and-things.js';
 import { useState, useEffect, useCallback } from 'react';
-import AudienceViewForm from '../../ui/Form.js';
+import Form from '../../ui/Form.js';
 // import { useCart } from '../context/CartContext'
 
 function DigitalDetails() {
     let params = useParams();
     let productDetails = gadgetsAndThingsDigital.find(item => item.slug === params.slug);
-// DigitalDetails
     console.log(productDetails)
 
     // const closeWaitList = (): void => setIsJoinWaitListActive(false);
@@ -54,11 +53,7 @@ function DigitalDetails() {
             <p>{productDetails?.details}</p>
             <p>{productDetails?.subtitle}</p>
 
-            {/* this form looks farmiliar. probably import the component from somewhere */}
-            {/* <form action="">
-
-            </form> */}
-            <AudienceViewForm />
+            <Form isEmailVisible={true} isPickupDestinationVisible={false} />
 
             <p className='font-bold'>More From This Creator</p>
             {/* {gadgetsAndThingsDigital.filter(item => item.slug !== params.slug).slice(Math.floor(Math.random() * 3) + 1, 3).map(d =>  */}

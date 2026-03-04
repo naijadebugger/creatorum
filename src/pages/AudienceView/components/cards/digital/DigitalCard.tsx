@@ -14,7 +14,7 @@ import { type GadgetsAndThingsDigitalAlias } from '../../../types/digital.types.
 
 // function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: DigitalCardProps) {
 function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: GadgetsAndThingsDigitalAlias) {
-  
+  // checkout page, estimated arrival time , confirmation if the payment has gone through
   
   const formatPrice = (price?: number) => {
     if (price === undefined) return "Price on Request";

@@ -11,7 +11,7 @@ function ProductsDetails() {
   let params = useParams()  
   let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
   const discountAmount = 0;
-  console.log(productDetails)
+  // console.log(productDetails)
 
   const { cart, addToCart, removeFromCart } = useCart();
 
@@ -138,7 +138,7 @@ function ProductsDetails() {
   // };
 
   return (
-    <div className='p-4 '>
+    <div className='p-4 space-y-1'>
       {/* header */}
      <Header headerTitle=''/>
 
@@ -149,8 +149,8 @@ function ProductsDetails() {
           className='size-full'
           /> */}
 
-        <div className=' space-y-2'>
-          <section className='flex'>
+        <div className=' space-y-6'>
+          <section className='flex y-3'>
             {productDetails?.images.map(image => 
           <div key={image} className='flex w-full'>
               <img 
