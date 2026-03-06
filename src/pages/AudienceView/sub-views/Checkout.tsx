@@ -5,28 +5,32 @@ import Form from '../components/ui/Form.js'
 import { useNavigate } from 'react-router-dom'
 import { useCart } from '../../../context/CartContext.js'
 import OrderSuccessView from '../components/ui/OrderSuccessView.js'
+import OrderPending from '../components/ui/OrderPending.js'
+import { useCheckout } from '../hooks/useCheckout.js'
 
 function Checkout() {
 
   const { cart, cartTotal } = useCart() ;
-  const [isOrderSuccessful, setIsOrderSuccessful] = useState(false)
+  // const [isOrderSuccessful, setIsOrderSuccessful] = useState(false)
+  const { mutate, isPending, isSuccess } = useCheckout();
 
   const handleConfirmOrder = () => {
+    mutate(cart)
 
     // will update this when the backend is ready to confirm this
     // probably attach a useEffect to the response from them
-    setIsOrderSuccessful(true);
+    // setIsOrderSuccessful(true);
   }
 
   // const openOrderSuccessfulView = (): void => setIsJoinWaitListActive(true);
 
 
   const formatPrice = (price?: number) => {
-    if (price === undefined) return "Price on Request";
+    if (!price) return "Price on Request";
     return `NGN ${price.toLocaleString()}.00`;
   }
 
-  const estimatedArrivalTime = "2 weeks";
+  // const estimatedArrivalTime = "2 weeks";
 
   return (
     <>
@@ -41,13 +45,12 @@ function Checkout() {
     </div>
 
     <div className='grid place-items-center py-5'>
-
-      {/* btnTitle may also be replaced with "pay Now" */}
       <Button btnTitle='Confirm Order' buttonFn={handleConfirmOrder}/> 
     </div>
 
-    {/* {isJoinWaitListActive && <OrderSuccessView onClose={closeWaitList} /> } */}
-    {isOrderSuccessful && <OrderSuccessView  /> }
+    {/* {isOrderSuccessful && <OrderSuccessView  /> } */}
+    {isSuccess && <OrderSuccessView  /> }
+    {isPending && <OrderPending /> }
 
 
     </>

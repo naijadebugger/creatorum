@@ -10,20 +10,25 @@ import { ThemeProvider } from './context/ThemeContext.js'
 import router from './router/index.jsx'
 import { TabProvider } from './pages/AudienceView/context/TabContext.js'
 import { CartProvider } from './context/CartContext.js'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 // import router from './router/'
 
+const queryClient = new QueryClient() //initializing the query client
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <ThemeProvider>
-      <CartProvider>
-        <TabProvider>
-          <RouterProvider router ={router} />
-        </TabProvider>
-      </CartProvider>
-    </ThemeProvider>
+    // <QueryClient client={queryClient}>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <CartProvider>
+          <TabProvider>
+            <RouterProvider router ={router} />
+          </TabProvider>
+        </CartProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
   )
 }
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import Button from './Button.js';
 import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 
 interface OrderSuccessViewProps {
   onClose: () => void;
@@ -12,6 +13,18 @@ const handleGoToMail  = () => {
 
 // function OrderSuccessView({ onClose }: OrderSuccessViewProps ) {
 function OrderSuccessView( ) {
+
+  // const query = useQuery({
+  const { data } = useQuery({
+    queryKey: ['orderData'],
+    queryFn: getOrderData
+  })
+
+  // const getOrderData = async () => {
+  //   const response = await fetch("")
+  //   return await response.json()
+  // }
+
   return (
     <div className='absolute top-15 left-0 right-0 bottom-0 lg:w-2/3 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:h-auto py-10 px-6 lg:px-10 w-full rounded-3xl bg-[#F9FBFA] flex flex-col gap-y-6 z-60 overflow-y-auto min-h-screen space-y-10'>
       <div className='flex gap-x-2'>
@@ -55,5 +68,10 @@ function OrderSuccessView( ) {
     </div>
   )
 }
+
+const getOrderData = async () => {
+    const response = await fetch("")
+    return await response.json()
+  }
 
 export default OrderSuccessView
