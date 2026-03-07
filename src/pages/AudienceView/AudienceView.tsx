@@ -1,10 +1,5 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-
-import AudienceViewCard from './components/cards/digital/DigitalCard.js'
-import { gadgetsAndThingsDigital } from './data/gadgets-and-things.js'
-import ProfileSection from './components/layout/ProfileSection.js'
-import TabLinks from './components/layout/TabLinks.js'
 import DigitalTab from './components/tabs/DigitalTab.js'
 import LinksTab from './components/tabs/LinksTab.js'
 import FundItTab from './components/tabs/FundItTab.js'
