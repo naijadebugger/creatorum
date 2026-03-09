@@ -1,7 +1,7 @@
 import React from 'react'
 // import { useCart } from '../../../context/CartContext.js';
-import { useCart } from '../../../context/CartContext.js'
-import Header from '../components/ui/Header.js';
+import { useCart } from '../../../context/audience-view-context/CartContext.js'
+import Header from '../../ui/audience-view/Header.js';
 import { Link } from 'react-router-dom';
 
 const cardBtnStyling = 'px-30 place-self-center  bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';

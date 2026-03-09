@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { type GadgetsAndThingsDigitalAlias } from '../../../types/digital.types.js';
+import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-view-types/index.js';
 
 // interface DigitalCardProps {
 //   slug: string;

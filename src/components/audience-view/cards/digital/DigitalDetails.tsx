@@ -1,8 +1,8 @@
 import React from 'react'
 import { useParams } from "react-router-dom";
-import { gadgetsAndThingsDigital } from '../../../data/gadgets-and-things.js';
+import { gadgetsAndThingsDigital } from '../../../../../data/audience-view/gadgets-and-things.js';
 import { useState, useEffect, useCallback } from 'react';
-import Form from '../../ui/Form.js';
+import Form from '../../../ui/audience-view/Form.js';
 // import { useCart } from '../context/CartContext'
 
 function DigitalDetails() {

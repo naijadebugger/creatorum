@@ -20,15 +20,9 @@ function OrderSuccessView( ) {
     queryFn: getOrderData
   })
 
-  // const getOrderData = async () => {
-  //   const response = await fetch("")
-  //   return await response.json()
-  // }
-
   return (
     <div className='absolute top-15 left-0 right-0 bottom-0 lg:w-2/3 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:h-auto py-10 px-6 lg:px-10 w-full rounded-3xl bg-[#F9FBFA] flex flex-col gap-y-6 z-60 overflow-y-auto min-h-screen space-y-10'>
       <div className='flex gap-x-2'>
-        {/* <p className='text-linear-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold'>Order Successful</p> */}
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M29.3334 14.7734V16C29.3318 18.8753 28.4008 21.6729 26.6792 23.9758C24.9576 26.2787 22.5378 27.9633 19.7806 28.7786C17.0233 29.5938 14.0764 29.4959 11.3794 28.4995C8.68232 27.503 6.37962 25.6615 4.8147 23.2494C3.24977 20.8374 2.50647 17.9841 2.69565 15.1151C2.88483 12.2461 3.99636 9.51512 5.86445 7.32945C7.73255 5.14378 10.2571 3.62053 13.0617 2.98688C15.8662 2.35324 18.8004 2.64314 21.4268 3.81336M29.3334 5.33336L16.0001 18.68L12.0001 14.68" stroke="url(#paint0_linear_796_3516)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           <defs>

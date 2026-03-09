@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from 'react'
-import { type GadgetsAndThingsProductsAlias } from '../../src/pages/AudienceView/types/index.js'
+import { type GadgetsAndThingsProductsAlias } from '../../types/audience-view-types/index.js'
 
 export interface CartItem {
     // productDetails: any; 

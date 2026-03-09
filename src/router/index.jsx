@@ -6,14 +6,14 @@ import Home from "../pages/Home";
 import SignUp from "../pages/SignUp";
 import Features from "../pages/Features";
 import Benefits from "../pages/Benefits";
-import AboutUs from "../pages/AboutUs";
 import UserProfile from "../pages/UserProfile";
-import AudienceView from '../pages/AudienceView/AudienceView'
+import AudienceView from '../pages/AudienceView'
 // import AudienceViewProductDetails from '../pages/AudienceView/components/cards/digital/DigitalDetails'
-import DigitalDetails from '../pages/AudienceView/components/cards/digital/DigitalDetails'
-import ProductsDetails from '../pages/AudienceView/components/cards/products/ProductsDetails'
-import Cart from '../pages/AudienceView/sub-views/Cart';
-import Checkout from '../pages/AudienceView/sub-views/Checkout'
+import DigitalDetails from '../components/audience-view/cards/digital/DigitalDetails'
+import ProductsDetails from '../components/audience-view/cards/products/ProductsDetails'
+// import Cart from 'components/audience-view/sub-views/Cart';
+import Cart from '../components/audience-view/sub-views/Cart';
+import Checkout from '../components/audience-view/sub-views/Checkout'
 // import ProductsCard from "../pages/AudienceView/components/cards/products/ProductsCard";
 // AudienceViewProductDetails
 // import 
@@ -36,7 +36,6 @@ const router = createBrowserRouter([
             // { index: true, element: <Home/> },
             { path: "home", element: <Home/> },
             { path: "sign-up", element: <SignUp/>},
-            { path: "about-us", element: <AboutUs /> },
             // { path: "categories", element: <Categories/> },
             // { path: 'cart-page', element: <Cart/>}
             { path: "user-profile", element: <UserProfile/>},

@@ -4,8 +4,8 @@ import DigitalICon from '/images/audience-view-page/tab-links/digital-logo-iconi
 import ProductsIcon from '/images/audience-view-page/tab-links/products-logo.png'
 import FundItIcon from '/images/audience-view-page/tab-links/fund-it-logo.png'
 import LinksIcon from '/images/audience-view-page/tab-links/link-logo.png'
-import { useTab } from '../../context/TabContext.js'
-import { type TabType} from '../../context/TabContext.js'
+import { useTab } from '../../../context/audience-view-context/TabContext.js'
+import { type TabType} from '../../../context/audience-view-context/TabContext.js'
 
 function TabLinks() {
     const { activeTab, setActiveTab } = useTab();

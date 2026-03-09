@@ -1,11 +1,11 @@
 import React from 'react'
 import { useParams, Link } from "react-router-dom";
-import { gadgetsAndThingsProducts } from '../../../data/gadgets-and-things.js';
+import { gadgetsAndThingsProducts } from '../../../../../data/audience-view/gadgets-and-things.js';
 // import { KeySpecifications } from '../../../types/products.types.js';
-  import {type GadgetsAndThingsProductsAlias } from '../../../types/index.js';
+  import {type GadgetsAndThingsProductsAlias } from '../../../../types/audience-view-types/index.js';
 
-import { useCart } from '../../../../../context/CartContext.js';
-import Header from '../../ui/Header.js';
+import { useCart } from '../../../../context/audience-view-context/CartContext.js';
+import Header from '../../../ui/audience-view/Header.js';
 
 function ProductsDetails() {
   let params = useParams()  

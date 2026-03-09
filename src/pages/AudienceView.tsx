@@ -1,10 +1,10 @@
 import React from 'react'
 import { useState, useEffect } from 'react'
-import DigitalTab from './components/tabs/DigitalTab.js'
-import LinksTab from './components/tabs/LinksTab.js'
-import FundItTab from './components/tabs/FundItTab.js'
-import ProductsTab from './components/tabs/ProductsTab.js'
-import { useTab } from './context/TabContext.js'
+import DigitalTab from '../components/audience-view/tabs/DigitalTab.js'
+import LinksTab from '../components/audience-view/tabs/LinksTab.js'
+import FundItTab from '../components/audience-view/tabs/FundItTab.js'
+import ProductsTab from '../components/audience-view/tabs/ProductsTab.js'
+import { useTab } from '../context/audience-view-context/TabContext.js'
 
 function AudienceView() {
     const { activeTab,setActiveTab } = useTab();

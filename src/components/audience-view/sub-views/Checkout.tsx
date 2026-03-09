@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import Header from '../components/ui/Header.js'
-import Button from '../components/ui/Button.js'
-import Form from '../components/ui/Form.js'
+import Header from '../../ui/audience-view/Header.js'
+import Button from '../../ui/audience-view/Button.js'
+import Form from '../../ui/audience-view/Form.js'
 import { useNavigate } from 'react-router-dom'
-import { useCart } from '../../../context/CartContext.js'
-import OrderSuccessView from '../components/ui/OrderSuccessView.js'
-import OrderPending from '../components/ui/OrderPending.js'
-import { useCheckout } from '../hooks/useCheckout.js'
+import { useCart } from '../../../context/audience-view-context/CartContext.js'
+import OrderSuccessView from '../../ui/audience-view/OrderSuccessView.js'
+import OrderPending from '../../ui/audience-view/OrderPending.js'
+import { useCheckout } from '../../../hooks/useCheckout.js'
 
 function Checkout() {
 
@@ -29,8 +29,6 @@ function Checkout() {
     if (!price) return "Price on Request";
     return `NGN ${price.toLocaleString()}.00`;
   }
-
-  // const estimatedArrivalTime = "2 weeks";
 
   return (
     <>
