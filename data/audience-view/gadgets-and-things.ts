@@ -73,18 +73,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 93000,
     description: "",
-    keySpecifications: [
-      { processor: "" },
-      { display: "" },
-      { memory: "" },
-      { storage: "" },
-      { battery: ""},
-      { camera: "" },
-      { weight: ""},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "" ,
+       display: "" ,
+       memory: "" ,
+       storage: "",
+       battery: "",
+       camera: "" ,
+       weight: "",
+       colorOptions: 
         ['', '', ' ', '']
-      },
-    ],
+      ,
+    },
     safetyTips: "",
     dateReleased: "",
     displayName: ""
@@ -99,18 +99,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 32000,
     description: "",
-    keySpecifications: [
-      { processor: "" },
-      { display: "" },
-      { memory: "" },
-      { storage: "" },
-      { battery: ""},
-      { camera: "" },
-      { weight: ""},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "" ,
+       display: "" ,
+       memory: "" ,
+       storage: "",
+       battery: "",
+       camera: "" ,
+       weight: "",
+       colorOptions: 
         ['', '', ' ', '']
-      },
-    ],
+      ,
+    },
     safetyTips: "",
     dateReleased: "",
     displayName: ""
@@ -125,18 +125,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 32000,
     description: "",
-    keySpecifications: [
-      { processor: "" },
-      { display: "" },
-      { memory: "" },
-      { storage: "" },
-      { battery: ""},
-      { camera: "" },
-      { weight: ""},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "" ,
+       display: "" ,
+       memory: "" ,
+       storage: "",
+       battery: "",
+       camera: "" ,
+       weight: "",
+       colorOptions: 
         ['', '', ' ', '']
-      },
-    ],
+      ,
+    },
     safetyTips: "",
     dateReleased: "",
     displayName: ""
@@ -151,18 +151,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 500000,
     description: "Experience blazing-fast performance and all day battery life with the Apple Macbook Air powered by the M2 chip. Featuring a stunning 13.6 inch liquid retina display, sleek all-aluminum unibody design, and a fanless cooling system for silent operation. Perfect for students, creatives, and professionals who want powerful performance in a lightweight design.",
-    keySpecifications: [
-      { processor: "Apple M2 Chip (8-core CPU, 10-core GPU)" },
-      { display: "13.6 inch Liquid Retina (2560x1664)" },
-      { memory: "8GB unified memory" },
-      { storage: "256GB SSD" },
-      { battery: "Up to 18 hours"},
-      { camera: "1080p Facetime HD" },
-      { weight: "1.24 kg"},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "Apple M2 Chip (8-core CPU, 10-core GPU)" ,
+       display: "13.6 inch Liquid Retina (2560x1664)" ,
+       memory: "8GB unified memory" ,
+       storage: "256GB SSD",
+       battery: "Up to 18 hours",
+       camera: "1080p Facetime HD" ,
+       weight: "1.24 kg",
+       colorOptions: 
         ['Midnight', 'Starlight', 'Space Gray', 'Silver']
-      },
-    ],
+      ,
+    },
     safetyTips: "Ensure to pay through the escrow system. Once you have received your product, click on the “Confirm Delivery” Button to complete transaction",
     dateReleased: "",
     displayName: "Apple Macbook Air (M2, 13-inch, 2022)"
@@ -177,18 +177,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 200000,
     description: "",
-    keySpecifications: [
-      { processor: "" },
-      { display: "" },
-      { memory: "" },
-      { storage: "" },
-      { battery: ""},
-      { camera: "" },
-      { weight: ""},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "" ,
+       display: "" ,
+       memory: "" ,
+       storage: "",
+       battery: "",
+       camera: "" ,
+       weight: "",
+       colorOptions: 
         ['', '', ' ', '']
-      },
-    ],
+      ,
+    },
     safetyTips: "",
     dateReleased: "",
     displayName: ""
@@ -203,18 +203,18 @@ export const gadgetsAndThingsProducts = [
     ],
     price: 3000000,
     description: "",
-    keySpecifications: [
-      { processor: "" },
-      { display: "" },
-      { memory: "" },
-      { storage: "" },
-      { battery: ""},
-      { camera: "" },
-      { weight: ""},
-      { colorOptions: 
+    keySpecifications: {
+       processor: "" ,
+       display: "" ,
+       memory: "" ,
+       storage: "",
+       battery: "",
+       camera: "" ,
+       weight: "",
+       colorOptions: 
         ['', '', ' ', '']
-      },
-    ],
+      ,
+    },
     safetyTips: "",
     dateReleased: "",
     displayName: ""

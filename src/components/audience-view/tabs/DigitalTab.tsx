@@ -69,10 +69,7 @@ function DigitalTab() {
     return (
     // <div className="max-w-md mx-auto bg-white min-h-screen">
     <div className="bg-white min-h-screen">
-        {/* header with back button */} <Header />
-      {/* profile section with quote */} <ProfileSection />
-      {/* tab links */} <TabLinks />
-      {/* search Digitals header */} <SearchBar />
+        
 
       {/* Digitals display with specific order */}
       <div className='px-4 pb-6 space-y-6'>

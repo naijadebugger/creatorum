@@ -11,9 +11,11 @@ import router from './router/index.jsx'
 import { TabProvider } from './context/audience-view-context/TabContext.js'
 import { CartProvider } from './context/audience-view-context/CartContext.js'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ShareModalProvider } from './context/ShareModalContext.js'
+
 // import router from './router/'
 
-const queryClient = new QueryClient() //initializing the query client
+const queryClient = new QueryClient() //initializing the query client;
 
 function App() {
   const [count, setCount] = useState(0)
@@ -24,7 +26,9 @@ function App() {
       <ThemeProvider>
         <CartProvider>
           <TabProvider>
-            <RouterProvider router ={router} />
+            <ShareModalProvider>
+              <RouterProvider router ={router} />
+            </ShareModalProvider>
           </TabProvider>
         </CartProvider>
       </ThemeProvider>

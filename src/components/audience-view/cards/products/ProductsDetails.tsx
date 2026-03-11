@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useParams, Link } from "react-router-dom";
 import { gadgetsAndThingsProducts } from '../../../../../data/audience-view/gadgets-and-things.js';
 // import { KeySpecifications } from '../../../types/products.types.js';
@@ -6,19 +6,20 @@ import { gadgetsAndThingsProducts } from '../../../../../data/audience-view/gadg
 
 import { useCart } from '../../../../context/audience-view-context/CartContext.js';
 import Header from '../../../ui/audience-view/Header.js';
+import ShareModal from '../../../modals/ShareModal.js';
 
 function ProductsDetails() {
   let params = useParams()  
   let productDetails = gadgetsAndThingsProducts.find(item => item.slug === params.slug);
   const discountAmount = 0;
-  // console.log(productDetails)
+  console.log(productDetails)
 
   const { cart, addToCart, removeFromCart } = useCart();
 
   const [productTotal, setProductTotal] = React.useState(1);
   const [outfitSize, setOutfitSize] = React.useState("M"); 
   const [outfitColor, setOutfitColor] = React.useState("Space Gray");
-
+  const [isShareModalActive, setIsShareModalActive] = useState<boolean>(false);
 
 
   // check if item is in cart
@@ -138,7 +139,7 @@ function ProductsDetails() {
   // };
 
   return (
-    <div className='p-4 space-y-1'>
+    <div className='relative p-4 space-y-1'>
       {/* header */}
      <Header headerTitle=''/>
 
@@ -175,17 +176,28 @@ function ProductsDetails() {
 
           <p className='font-bold text-3xl'>{formatPrice(productDetails?.price)}</p>
 
-          <section>
+          <section className='space-y-0.5'>
             <p className='text-[#1F7F5C]'>Description</p>
             <p>{productDetails?.description}</p>
           </section>
 
-          <section>
-            <p className='text-[#1F7F5C]'>Key Specifications</p>
-            {/* <p>{productDetails?.keySpecifications}</p> */}
+        <section className='space-y-0.5'>
+              <p className='text-[#1F7F5C]'>Key Specifications</p>
+              {productDetails?.keySpecifications && (
+                <div className='text-nowrap'>
+                  <p>Processor: {productDetails.keySpecifications.processor}</p>
+                  <p>Display: {productDetails.keySpecifications.display}</p>
+                  <p>Memory: {productDetails.keySpecifications.memory}</p>
+                  <p>Storage: {productDetails.keySpecifications.storage}</p>
+                  <p>Battery: {productDetails.keySpecifications.battery}</p>
+                  <p>Camera: {productDetails.keySpecifications.camera}</p>
+                  <p>Weight: {productDetails.keySpecifications.weight}</p>
+                  <p>Color Options: {productDetails.keySpecifications.colorOptions?.join(', ')}</p>
+                </div>
+              )}
           </section>
           
-          <section>
+          <section className='space-y-0.5'>
             <p className='text-[#1F7F5C]'>Safety Tips</p>
             <p>{productDetails?.safetyTips}</p>
           </section>
@@ -209,8 +221,17 @@ function ProductsDetails() {
 
         {/* <button className='bg-green-500  px-10 py-2 rounded-full cursor-pointer'>Buy Now</button> */}
         <button className={cardBtnStyling}>Buy Now</button>
-      </section>
+          </section>
       
+      <ShareModal
+        // isOpen={isShareModalActive} 
+        // onClose={() => setIsShareModalActive(false)} 
+        productImage={productDetails?.images[0] || ''}
+        productTitle={productDetails?.title || ''}
+        // productSubtitle={`${productDetails?.}  ${productDetails?.price}`}
+        // url={productDetails.url || ''}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
+      />
 
           
         {/* <button className="bg-green-500 text-white p-3 rounded-lg" onClick={handleAddToCart}>Add to Cart</button> */}
