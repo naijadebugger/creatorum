@@ -1,5 +1,7 @@
-import { X, Link2, Mail, MessageSquareText, Facebook, Twitter, SquareTerminal, Image as ImageIcon } from 'lucide-react';
+import { X, Link2, Mail, MessageSquareText, Facebook, Twitter, SquareTerminal, Image as ImageIcon, CircleCheck } from 'lucide-react';
 import { useShareModalContext } from '../../context/ShareModalContext.js';
+// import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast, Zoom } from 'react-toastify';
 
 interface ShareModalProps {
   // isOpen: boolean;
@@ -14,8 +16,44 @@ type ShareActionType = 'copyLink' | 'email' | 'messages' | 'whatsApp' | 'faceBoo
 
 export default function ShareModal({ productImage, productTitle, url }: ShareModalProps) {
   const  { isShareModalOpen, openShareModal, closeShareModal } = useShareModalContext()
-  
-  // if (!isOpen) return null;
+
+
+  // const notifyCopyLink = () => toast('✅ Link Copied', {
+  //   position: "bottom-left",
+  //   autoClose: 5000,
+  //   hideProgressBar: false,
+  //   closeOnClick: false,
+  //   pauseOnHover: true,
+  //   draggable: true,
+  //   // progress: undefined,
+  //   theme: "light",
+  //   transition: Zoom,
+  // });
+
+//   const notifyCopyLinkStyling = {
+//   position: "bottom-center" as const, // Airbnb centers it over the modal
+//   autoClose: 3000,
+//   hideProgressBar: true, // Crucial for that clean look
+//   closeOnClick: true,
+//   pauseOnHover: false,
+//   draggable: false,
+//   theme: "light",
+//   transition: Zoom,
+//   // We omit 'progress' entirely to avoid your TypeScript error!
+//   icon: <CircleCheck size={18} className="text-green-600" />,
+//   className: "rounded-xl shadow-lg border border-neutral-100 font-medium text-sm", 
+// };
+
+  const notifyCopyLinkStyling = {
+    // Use 'toast' instead of 'toast.success' if you want a neutral Airbnb look
+    icon: <CircleCheck size={18} className="text-green-600" />,
+    transition: Zoom,
+    className: "px-4 py-0 min-h-0 shadow-none border-none bg-transparent",
+    bodyClassName: "p-0 m-0 flex items-center gap-2",
+  };
+
+  const notifyCopyLink = () => toast("Link Copied", notifyCopyLinkStyling);
+
   if (!isShareModalOpen) return null;
 
   const shareOptions = [
@@ -39,6 +77,7 @@ export default function ShareModal({ productImage, productTitle, url }: ShareMod
       case 'copyLink' :
         // await navigator.clipboard.writeText(url);
         await navigator.clipboard.writeText(shareUrl);
+        notifyCopyLink();
         break;
         case 'email' :
           window.location.href = `mailto:?subject=${encodeURIComponent(productTitle)}&body=${encodeURIComponent(shareText + "\n\n" + shareUrl)}`;
@@ -75,9 +114,10 @@ export default function ShareModal({ productImage, productTitle, url }: ShareMod
   }
 
   return (
-    // Full-screen dimmer overlay (the Background)
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300"
+    <>
+    {/* Full-screen dimmer overlay (the Background) */}
+     <div 
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 transition-opacity duration-300 min-h-screen"
       // onClick={onClose} 
     >
       
@@ -135,8 +175,42 @@ export default function ShareModal({ productImage, productTitle, url }: ShareMod
           ))}
         </div>
 
+        <ToastContainer
+        position="bottom-center" // Centers the toast horizontally
+        autoClose={2000}
+        hideProgressBar
+        closeButton={false}
+        // This 'style' prop is the key to removing the 320px corner restraint
+        style={{ 
+          width: "fit-content", 
+          transform: "translateX(-50%)", // Perfect centering
+          left: "50%",
+          bottom: "2rem", // Adjust this to float it above your modal buttons
+        }}
+        toastClassName={() => 
+          "relative flex p-3 rounded-full bg-white shadow-xl border border-neutral-100 items-center justify-center m-auto"
+        }
+    />
       </div>
+      {/* <ToastContainer
+        position="bottom-center" // Centers the toast horizontally
+        autoClose={2000}
+        hideProgressBar
+        closeButton={false}
+        // This 'style' prop is the key to removing the 320px corner restraint
+        style={{ 
+          width: "fit-content", 
+          transform: "translateX(-50%)", // Perfect centering
+          left: "50%",
+          bottom: "2rem" // Adjust this to float it above your modal buttons
+        }}
+        toastClassName={() => 
+          // "relative flex p-3 rounded-full bg-white shadow-xl border border-neutral-100 items-center justify-center m-auto"
+          "absolute flex p-3 rounded-full bg-white shadow-xl border border-neutral-100 items-center justify-center m-auto"
+        }
+    /> */}
     </div>
+  </>
   );
 };
 
