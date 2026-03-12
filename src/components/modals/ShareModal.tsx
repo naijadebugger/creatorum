@@ -17,19 +17,6 @@ type ShareActionType = 'copyLink' | 'email' | 'messages' | 'whatsApp' | 'faceBoo
 export default function ShareModal({ productImage, productTitle, url }: ShareModalProps) {
   const  { isShareModalOpen, openShareModal, closeShareModal } = useShareModalContext()
 
-
-  // const notifyCopyLink = () => toast('✅ Link Copied', {
-  //   position: "bottom-left",
-  //   autoClose: 5000,
-  //   hideProgressBar: false,
-  //   closeOnClick: false,
-  //   pauseOnHover: true,
-  //   draggable: true,
-  //   // progress: undefined,
-  //   theme: "light",
-  //   transition: Zoom,
-  // });
-
 //   const notifyCopyLinkStyling = {
 //   position: "bottom-center" as const, // Airbnb centers it over the modal
 //   autoClose: 3000,
@@ -45,7 +32,6 @@ export default function ShareModal({ productImage, productTitle, url }: ShareMod
 // };
 
   const notifyCopyLinkStyling = {
-    // Use 'toast' instead of 'toast.success' if you want a neutral Airbnb look
     icon: <CircleCheck size={18} className="text-green-600" />,
     transition: Zoom,
     className: "px-4 py-0 min-h-0 shadow-none border-none bg-transparent",
@@ -176,16 +162,15 @@ export default function ShareModal({ productImage, productTitle, url }: ShareMod
         </div>
 
         <ToastContainer
-        position="bottom-center" // Centers the toast horizontally
+        position="bottom-center"
         autoClose={2000}
         hideProgressBar
         closeButton={false}
-        // This 'style' prop is the key to removing the 320px corner restraint
         style={{ 
           width: "fit-content", 
-          transform: "translateX(-50%)", // Perfect centering
+          transform: "translateX(-50%)",
           left: "50%",
-          bottom: "2rem", // Adjust this to float it above your modal buttons
+          bottom: "2rem",
         }}
         toastClassName={() => 
           "relative flex p-3 rounded-full bg-white shadow-xl border border-neutral-100 items-center justify-center m-auto"
