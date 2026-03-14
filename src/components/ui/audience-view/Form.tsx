@@ -21,7 +21,7 @@ interface InputFieldsetAttributes {
   required?: boolean | undefined;
   name: string;
   validation?: ((value: string) => string | null) | undefined;
-  isComponentVisible: boolean; // determines if this field will be rendered on the browser
+  isFieldVisible: boolean; // determines if this field will be rendered on the browser
 }
 
 // this is for the inputs that have multiple options to select from
@@ -33,8 +33,6 @@ interface SelectFieldsetAttributes {
   placeholder: string;
   required?: boolean | undefined;
 }
-
-
 
 interface FormErrors {
   [key: string]: string;
@@ -160,15 +158,48 @@ const validatePickupDestination = (value: string): string | null => {
 // function Form({ handleJoinForm }: FormProps) {
 // function Form({ onClose }: FormProps) {
 
+// interface FormProps {
+//   // field: string;
+//   isEmailVisible: boolean;
+//   // isFullName: boolean; // every component that requires this form has this field already
+//   isPickupDestinationVisible: boolean;
+//   submitBtnTitle?: string;
+// }
+
 interface FormProps {
-  // field: string;
-  isEmailVisible: boolean;
-  // isFullName: boolean; // every component that requires this form has this field already
-  isPickupDestinationVisible: boolean;
-  submitBtnTitle?: string;
+  // isEmailVisible: boolean;
+  isPickupDestinationVisible?: boolean;
+  isEmailVisible?:boolean;
+  // submitBtnTitle?: string; // Fallback title
+  // Add this to receive the active product data
+  activeProduct?: {
+    btnText: string;
+    action: string;
+  } | undefined;
 }
-function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: FormProps) {
+
+// function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle, activeProduct }: FormProps) {
+function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: FormProps) {
   const { activeTab } = useTab();
+  console.log("activeProduct", activeProduct) //activeProduct.btnText
+  // Logic to determine the dynamic title
+  const getDynamicButtonTitle = () => {
+    // If we're in checkout, it's usually static
+    // if (isPickupDestinationVisible) return "Confirm Order";
+    
+    // // In Digital Tab, use the product's specific text, or the general prop fallback
+    // return activeProduct?.btnText || submitBtnTitle || "Sign Up Here!";
+
+    // const currentButtonTitle = isPickupDestinationVisible 
+    // return  isPickupDestinationVisible
+    // ? "Confirm Order" 
+    // : (activeProduct?.btnText || submitBtnTitle || "Sign Up Here!");
+
+    // return currentButtonTitle;
+  };
+
+  const currentButtonTitle = getDynamicButtonTitle();
+  // console.log("currentButtonTitle", currentButtonTitle)
 
   const [formData, setFormData] = useState<FormDataState>({
     fullName: '',
@@ -205,7 +236,7 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
       placeholder: "Enter Full Name",
       required: true,
       validation: validateFullName,
-      isComponentVisible: true, // always true because this field appears everywhere the Form is used
+      isFieldVisible: true, // always true because this field appears everywhere the Form is used
       
     },
     {
@@ -216,7 +247,7 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
       placeholder: "Enter Email Address",
       required: true,
       validation: validateEmail,
-      isComponentVisible: isEmailVisible // this field is only visible in the Digital Tab Form
+      isFieldVisible: isEmailVisible || false // this field is only visible in the Digital Tab Form
 
     },
 
@@ -228,7 +259,7 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
       placeholder: "Pickup Destination",
       required: true,
       validation: validatePickupDestination,
-      isComponentVisible: isPickupDestinationVisible, // this field is only visible in the Form in the  checkout page in Products Tab
+      isFieldVisible: isPickupDestinationVisible || false, // this field is only visible in the Form in the  checkout page in Products Tab
     }
   ];
 
@@ -301,6 +332,10 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
     return className;
   };
 
+  const handleSubmit = () => {  
+    
+  };
+
   return (
     <div className='py-10 px-6 lg:px-10 w-full rounded-3xl bg-[#F9FBFA] flex flex-col gap-y-6 '>
       {isSuccess ? (
@@ -317,11 +352,11 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
         </div>
       ) : (
         // <form className='flex flex-col gap-y-5' onSubmit={handleSubmit}>
-        <form className='flex flex-col gap-y-5'>
+        <form className='flex flex-col gap-y-5' onSubmit={handleSubmit}>
           {inputFieldsetAttributes.map(inputAttribute => (
+         <>{inputAttribute.isFieldVisible && (
             <>
-              {inputAttribute.isComponentVisible && (
-                <div key={inputAttribute.id}>
+              <div key={inputAttribute.id}>
               <fieldset 
                 className={getFieldsetClassName(inputAttribute.name)}
                 style={
@@ -354,34 +389,24 @@ function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle }: Fo
                 <p className="text-red-500 text-xs mt-1 px-4">{errors[inputAttribute.name]}</p>
               )}
             </div>
-              )} 
             </>
+           )}
+         </>
           ))}
-
-
-          {/* {inputFieldsetAttributes.some(inputFieldsetAttribute => inputFieldsetAttribute." && ( */}
-          {/* submit btb is not visible in checkout page of audience view */}
-          {(isPickupDestinationVisible && isEmailVisible )&& (
+          {activeProduct?.btnText && (
             <>
               <button 
               type='submit' 
               disabled={!isFormValid || isSubmitting}
-              // className={`px-4 py-3 w-full rounded-full transition-all duration-200 ${
-              //   isFormValid && !isSubmitting
-              //     ? 'bg-[#2C2C2C] text-white cursor-pointer hover:bg-[#1a1a1a]' 
-              //     : 'bg-[#2C2C2C] text-[#FFFFFF80] cursor-not-allowed'
-              // }`}
               className={cardBtnStyling}
             >
-              {/* {isSubmitting ? 'Saving...' : 'Sign Up Here!'} */}
-              {isSubmitting ? 'Saving...' : submitBtnTitle}
+              {activeProduct?.btnText} 
             </button>
             </>
           )}
         </form>
       )}
 
-      {/* <Socials connectWithUsTextStyling='#0000' /> */}
     </div>
   );
 }

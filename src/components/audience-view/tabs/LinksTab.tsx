@@ -9,7 +9,7 @@ function LinksTab() {
   
 
   const handleKebabMenu = (action: string, title: string, url: string) => {
-    if(action !== 'EXTERNAL_LINK') return; // i haven't ben told ow to handle the other links
+    if(action !== 'EXTERNAL_LINK') return; // i haven't handle the other links
     console.log("handleKebabMenu menu");
     setActiveTarget({ title, url });
     setIsRedirectNoticeActive(true);
@@ -23,12 +23,11 @@ function LinksTab() {
       key={link.id} 
       className='flex items-center gap-x-4 p-4 bg-white rounded-[1.5rem] shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-gray-50'
     >
-      {/* Icon Container */}
+      {/* Icon */}
       <div className='flex-shrink-0'>
         <img className='h-14 w-14 rounded-2xl object-cover' src={link.image} alt={link.title} />
       </div>
 
-      {/* Text Content */}
       <div className='flex-grow min-w-0'>
         <p className='text-[15px] font-semibold text-gray-800 truncate'>{link.title}</p>
         <p className='text-[13px] text-gray-500 line-clamp-2 leading-tight'>{link.subtitle}</p>
@@ -56,12 +55,10 @@ function LinksTab() {
     onClose={() => setIsRedirectNoticeActive(false)} 
   />
 )} */}
-    {/* --- Redirect Notice Modal --- */}
       {isRedirectNoticeActive && (
         <div className='fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4'>
           <div className='relative w-full max-w-[360px] bg-white rounded-[2.5rem] p-8 shadow-2xl animate-fade-in-scale'>
             
-            {/* Header: Back Button */}
             <div className='absolute top-6 right-8'>
               <button 
                 onClick={() => setIsRedirectNoticeActive(false)}
@@ -87,7 +84,6 @@ function LinksTab() {
               </a>
             </div>
 
-            {/* Gradient Call-to-Action */}
             <a
               href={activeTarget.url}
               target="_blank"
