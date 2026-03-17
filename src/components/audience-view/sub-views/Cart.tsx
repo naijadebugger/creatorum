@@ -16,8 +16,14 @@ function Cart() {
   return (
     <div className='p-4 gap-y-10 grid -items-center min-h-screen'>
       <div className=''>
-            <Header headerTitle='Cart' />
+        <Header headerTitle='Cart' />
 
+        {!cart.length && (
+            <div className='bg-gray-100 p-20 rounded-3xl '>
+                <p>Your Cart is Empty</p>
+            </div>
+        )}
+      </div>
 
         {cart?.map(item => 
             <div className='flex gap-x-3  py-3 m-3'>
@@ -34,13 +40,17 @@ function Cart() {
             </div>
         )}
 
-    <div className='grid'>
-        {/* <button onClick={handleCheckout} className={cardBtnStyling}>Checkout</button> */}
-        {/* <Button buttonTitle='Checkout' buttonFn={handleCheckout}/> */}
-        <Link to={'/audience-view/gadgets-and-things/products/check-out'} className={cardBtnStyling}>Checkout</Link>
-    </div>
 
-      </div>
+    
+        {cart.length && (
+            <div className='grid'>
+                {/* <button onClick={handleCheckout} className={cardBtnStyling}>Checkout</button> */}
+                {/* <Button buttonTitle='Checkout' buttonFn={handleCheckout}/> */}
+                <Link to={'/audience-view/gadgets-and-things/products/check-out'} className={cardBtnStyling}>Checkout</Link>
+            </div>
+        )}
+
+   
 
         {/* <button className={cardBtnStyling}>Checkout</button> */}
 

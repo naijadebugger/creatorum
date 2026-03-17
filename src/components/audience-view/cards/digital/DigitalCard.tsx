@@ -26,19 +26,44 @@ function DigitalCard({ slug, title, subtitle, image, price, btnText, action }: G
 
   const renderCardContent = () => {
     switch (slug) {
+      // case "mentorship-session":
+      //   return (
+      //     // <div className="bg-red-300 p-4 flex flex-row-reverse">
+      //     <div className="flex gap-x-2 shadow-sm rounded-3xl p-2"> 
+      //       {image && <img src={image} alt={title} className='w-ful w-60 h-full object-cover my-2' />}
+      //    <div className='fle w-fit'>
+      //       <p className='font-bold'>{title}</p>
+      //       {subtitle && <p className='text-sm'>{subtitle}</p>}
+      //       <p className='text-sm'>{formatPrice(price)}</p>
+      //       <button className={cardBtnStyling}>{btnText}</button>
+      //    </div> 
+      //     </div>
+      //   );
+
       case "mentorship-session":
-        return (
-          // <div className="bg-red-300 p-4 flex flex-row-reverse">
-          <div className="flex gap-x-3 shadow-sm rounded-3xl"> 
-            {image && <img src={image} alt={title} className='w-full h-full object-cover mt-2' />}
-         <div className='fle'>
-            <p className='font-bold'>{title}</p>
-            {subtitle && <p className='text-sm'>{subtitle}</p>}
-            <p className='text-sm'>{formatPrice(price)}</p>
-            <button className={cardBtnStyling}>{btnText}</button>
-         </div>
-          </div>
-        );
+  return (
+    <div className="flex items-center gap-x-4 shadow-sm rounded-3xl p-3 overflow-hidden"> 
+      {/* use w-1/3 or a smaller fixed width like w-32 so it doesn't hog the screen */}
+      {image && (
+        <img 
+          src={image} 
+          alt={title} 
+          className='w-32 h-32 object-cover rounded-2xl flex-shrink-0' 
+        />
+      )}
+      
+      {/* flex-1 to let the text fill the remaining space comfortably */}
+      <div className='flex-1 flex flex-col gap-y-1'>
+        <p className='font-medium leading-tight'>{title}</p>
+        {subtitle && <p className='text-xs opacity-90'>{subtitle}</p>}
+        <p className='text-sm font-semibold'>{formatPrice(price)}</p>
+        
+        <button className={`${cardBtnStyling}`}>
+          {btnText}
+        </button>
+      </div> 
+    </div>
+  );
         
       case "my-new-template":
         return (

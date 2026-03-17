@@ -9,7 +9,7 @@ import Header from '../../../ui/audience-view/Header.js';
 function DigitalDetails() {
     let params = useParams();
     let productDetails = gadgetsAndThingsDigital.find(item => item.slug === params.slug);
-    // console.log("productDetails", productDetails)
+    console.log("productDetails", productDetails)
 
     // const closeWaitList = (): void => setIsJoinWaitListActive(false);
   return (

@@ -16,7 +16,7 @@ export const gadgetsAndThingsDigital = [
     subtitle: "The beginner ultimate pack",
     image: "/images/audience-view-page/digital-images/image1.png",
     btnText: "Download",
-    action: "DOWNLOAD"
+    action: "DOWNLOAD"//
   },
   {
     id: 2,
@@ -57,7 +57,8 @@ export const gadgetsAndThingsDigital = [
     image: "/images/audience-view-page/digital-images/image5.png",
     price: 3000000,
     btnText: "Get Mine",
-    action: "GET_MINE"
+    // action: "GET_MINE"
+    action: "GET_NEW_TEMPLATE"
   }
 ]
 
