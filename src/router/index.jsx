@@ -11,6 +11,7 @@ import AudienceView from '../pages/AudienceView'
 // import AudienceViewProductDetails from '../pages/AudienceView/components/cards/digital/DigitalDetails'
 import DigitalDetails from '../components/audience-view/cards/digital/DigitalDetails'
 import ProductsDetails from '../components/audience-view/cards/products/ProductsDetails'
+import FundItDetails from '../components/audience-view/cards/fund-it/FundItDetails'
 // import Cart from 'components/audience-view/sub-views/Cart';
 import Cart from '../components/audience-view/sub-views/Cart';
 import Checkout from '../components/audience-view/sub-views/Checkout'
@@ -44,6 +45,7 @@ const router = createBrowserRouter([
             { path: "audience-view", element: <AudienceView />},
             { path: "audience-view/gadgets-and-things/digital/:slug", element: <DigitalDetails/> },
             { path: "audience-view/gadgets-and-things/products/:slug", element: <ProductsDetails /> },
+            { path: "audience-view/gadgets-and-things/fund-it/:slug", element: <FundItDetails />},
             { path: "audience-view/gadgets-and-things/products/your-cart", element: <Cart />},
             { path: "audience-view/gadgets-and-things/products/check-out", element: <Checkout />},
         ]

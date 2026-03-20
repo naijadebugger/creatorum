@@ -1,6 +1,7 @@
 import React from 'react'
 import { useParams } from "react-router-dom";
 import { gadgetsAndThingsDigital } from '../../../../../data/audience-view/gadgets-and-things.js';
+import { type GadgetsAndThingsDigitalAlias } from '../../../../types/audience-view-types/digital.types.js';
 import { useState, useEffect, useCallback } from 'react';
 import Form from '../../../ui/audience-view/Form.js';
 import Header from '../../../ui/audience-view/Header.js';
@@ -8,8 +9,8 @@ import Header from '../../../ui/audience-view/Header.js';
 
 function DigitalDetails() {
     let params = useParams();
-    let productDetails = gadgetsAndThingsDigital.find(item => item.slug === params.slug);
-    console.log("productDetails", productDetails)
+    let productDetails = (gadgetsAndThingsDigital as GadgetsAndThingsDigitalAlias[]).find(item => item.slug === params.slug);
+    console.log("DigitalDetails", productDetails)
 
     // const closeWaitList = (): void => setIsJoinWaitListActive(false);
   return (
@@ -20,7 +21,7 @@ function DigitalDetails() {
 
             <img src={productDetails?.image} alt=""  className='size-full'/>
             {/* <p>{productDetails?.title}</p> */}
-            <p>{productDetails?.details}</p>
+            {/* <p>{productDetails?.details}</p> */}
             <p>{productDetails?.subtitle}</p>
 
             {/* <Form isEmailVisible={true} isPickupDestinationVisible={false} submitBtnTitle={'Sign Up Here!'} /> */}

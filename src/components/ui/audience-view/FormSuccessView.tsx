@@ -1,4 +1,5 @@
 import React from 'react'
+import Button from './Button.js';
 interface FormSuccessViewProps {
     // activeProduct
     activeProduct?: {
@@ -6,11 +7,9 @@ interface FormSuccessViewProps {
     action: string;
   } | undefined;
 
-  cardBtnStyling: string;
-
 }
 
-function FormSuccessView({ activeProduct, cardBtnStyling }: FormSuccessViewProps) {
+function FormSuccessView({ activeProduct }: FormSuccessViewProps) {
 
     const handleMockDownload = () => {
   
@@ -98,12 +97,14 @@ function FormSuccessView({ activeProduct, cardBtnStyling }: FormSuccessViewProps
 
     {/* Optional Download Button for Fulfillment */}
     {(SUCCESS_CONTENT[activeProduct?.action as keyof typeof SUCCESS_CONTENT]).showDownloadBtn && (
-      <button 
-        onClick={handleMockDownload} 
-        className={cardBtnStyling}
-      >
-        Download Now
-      </button>
+      // <button 
+      //   onClick={handleMockDownload} 
+      //   className={cardBtnStyling}
+      // >
+      //   Download Now
+      // </button>
+
+      <Button btnTitle='Download Now' buttonFn={handleMockDownload} />
     )}
   </div>
   {/* <div className='flex flex-col items-center justify-center gap-y-4 text-center py-10'>

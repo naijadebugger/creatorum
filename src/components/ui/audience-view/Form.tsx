@@ -1,21 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useTab } from '../../../context/audience-view-context/TabContext.js'; // maybe use this to manage which component as which Form field
+import { useTab } from '../../../context/audience-view-context/TabContext.js';
 import { useForm, type SubmitHandler } from "react-hook-form"
 import FormSuccessView from './FormSuccessView.js';
-// const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data) // Create a function called onSubmit that must follow the React Hook Form SubmitHandler type, where the form data has the structure IFormInput.
 
-// import { supabase } from '../../lib/supabaseClient.js';
-// import Socials from './Socials.js';
-
-// const cardBtnStyling = 'bg-green-300 px-6 py-1 rounded-xl';
 const cardBtnStyling = 'bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
 
-// interface FormProps {
-//   // handleJoinForm: () => void;
-//   onClose: () => void;
-// }
-
-// this is for the inputs that DO NOT multiple options to select from
+// this is for the inputs that don't have multiple options to select from
 interface InputFieldsetAttributes {
   id: string;
   // label: string;
@@ -31,18 +21,18 @@ interface InputFieldsetAttributes {
 
 
 // this is for the inputs that have multiple options to select from
-interface SelectFieldsetAttributes {
-  id: string;
-  name: string;
-  label: string;
-  // label?: string;
-  placeholder: string;
-  required?: boolean | undefined;
-}
+// interface SelectFieldsetAttributes {
+//   id: string;
+//   name: string;
+//   label: string;
+//   // label?: string;
+//   placeholder: string;
+//   required?: boolean | undefined;
+// }
 
-interface FormErrors {
-  [key: string]: string;
-}
+// interface FormErrors {
+//   [key: string]: string;
+// }
 
 interface FormDataState {
   // fullName: string;
@@ -50,7 +40,6 @@ interface FormDataState {
   email: string;
   joiningAs: string;
   purpose: string;
-
   pickupDestination?: string; // for only the checkout page
 }
 
@@ -64,6 +53,22 @@ interface CustomSelectProps {
   onFocus?: (() => void) | undefined;
   onBlur?: (() => void) | undefined;
   isFocused?: boolean | undefined;
+}
+
+interface FormProps {
+  // isEmailVisible: boolean;
+  isPickupDestinationVisible?: boolean;
+  isEmailVisible?:boolean;
+    activeProduct?: {
+    id: number;
+    slug: string;
+    title: string;
+    image: string;
+    action: string; 
+    btnText: string;
+    price?: number; // optional since free guides might not have it
+    [key: string]: any; // allows extra fields without crashing the type checker
+  } | undefined;
 }
 
 function CustomSelect({ 
@@ -83,10 +88,10 @@ function CustomSelect({
 
 //   const selectedOption = options.find(opt => opt.value === value);
 
-  const handleSelect = (optionValue: string) => {
-    onChange(optionValue);
-    setIsOpen(false);
-  };
+  // const handleSelect = (optionValue: string) => {
+  //   onChange(optionValue);
+  //   setIsOpen(false);
+  // };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -173,28 +178,6 @@ const validatePickupDestination = (value: string): string | null => {
 //   submitBtnTitle?: string;
 // }
 
-interface FormProps {
-  // isEmailVisible: boolean;
-  isPickupDestinationVisible?: boolean;
-  isEmailVisible?:boolean;
-  // submitBtnTitle?: string; // Fallback title
-  // Add this to receive the active product data
-    // activeProduct?: {
-    //   btnText: string;
-    //   action: string;
-    // } | undefined;
-    activeProduct?: {
-    id: number;
-    slug: string;
-    title: string;
-    image: string;
-    action: string; 
-    btnText: string;
-    price?: number; // optional since free guides might not have it
-    [key: string]: any; // allows extra fields without crashing the type checker
-  } | undefined;
-}
-
 // function Form({ isEmailVisible, isPickupDestinationVisible, submitBtnTitle, activeProduct }: FormProps) {
 function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: FormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
@@ -218,12 +201,8 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
     }
   });
 
-  // const formValues = watch(); // watch all fields so styling logic knows when an input has a value
   const watchedValues = watch(); // watch all fields so styling logic knows when an input has a value
 
-  
-
-  // Logic to determine the dynamic title
   const getDynamicButtonTitle = () => {
     // If we're in checkout, it's usually static
     // if (isPickupDestinationVisible) return "Confirm Order";
@@ -239,7 +218,7 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
     // return currentButtonTitle;
   };
 
-  const currentButtonTitle = getDynamicButtonTitle();
+  // const currentButtonTitle = getDynamicButtonTitle();
   // console.log("currentButtonTitle", currentButtonTitle)
 
   // const [formData, setFormData] = useState<FormDataState>({
@@ -252,7 +231,7 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
   // });
 
   // const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<{ [key: string]: boolean }>({});
+  // const [touched, setTouched] = useState<{ [key: string]: boolean }>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
   // const [isSubmitting, setIsSubmitting] = useState(false);
   // const [isSuccess, setIsSuccess] = useState(false);
@@ -375,17 +354,12 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
     } else {
       className += 'border-[#2C2C2C]';
     }
-
     return className;
   };
 
-  // const handleSubmit = () => {  
-    
-  // };
-
+  //  onSubmit must follow the React Hook Form SubmitHandler type, where the form data has the structure as FormDataState
   const onSubmit:  SubmitHandler<FormDataState> = async (data) => {
     console.log("Form Data:", data);
-
     
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -397,7 +371,7 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
       console.log("Redirecting to checkout for:", activeProduct?.slug);
       // navigate(`/checkout/${activeProduct.slug}`); 
     } else {
-      // For DOWNLOAD, SIGNUP, TICKET, etc.
+      // for DOWNLOAD, SIGNUP, TICKET
       setIsSuccess(true);
     }
   } catch (error) {
@@ -405,34 +379,10 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
   }
     }
 
-    // switch (activeProduct?.action){
-    //   case "DOWNLOAD":
-    //     //download();
-    //     setIsSuccess(true);
-    //     break;
-    //     case "GET_NEW_TEMPLATE":
-    //       setIsSuccess(true)
-    //       // navigate to checkout page
-    //       break;
-    //       default:
-    //         setIsSuccess(true);
-    // }
-
   return (
     <div className='py-10 px-6 lg:px-10 w-full rounded-3xl bg-[#F9FBFA] flex flex-col gap-y-6 '>
       {isSuccess ? (
-        // <div className='flex flex-col items-center justify-center gap-y-4 flex-grow'>
-        //   <div className='w-20 h-20 bg-gradient-to-r from-[#1F7F5C] to-[#38E5A6] rounded-full flex items-center justify-center'>
-        //     <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-        //       <path d="M5 13L9 17L19 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-        //     </svg>
-        //   </div>
-        //   <h2 className='text-2xl font-bold text-[#2C2C2C] text-center'>You're on the list!</h2>
-        //   <p className='text-center text-[#2C2C2C] px-4'>
-        //     Thank you for joining the Creatorum Form. We'll be in touch soon with early access details!
-        //   </p>
-        // </div>
-        <FormSuccessView activeProduct={activeProduct} cardBtnStyling={cardBtnStyling} />
+        <FormSuccessView activeProduct={activeProduct} />
       ) : (
         // <form className='flex flex-col gap-y-5' onSubmit={handleSubmit}>
         <form className='flex flex-col gap-y-5' onSubmit={handleSubmit(onSubmit)}>
@@ -478,17 +428,6 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
                   required={inputAttribute.required}
                 /> */}
 
-                {/* <input
-                  className='w-full indent-2 text-[#2C2C2C] placeholder:text-[#C4C4C4] bg-transparent outline-none'
-                  type={inputAttribute.type}
-                  placeholder={inputAttribute.placeholder}
-                  {...register(inputAttribute.name as keyof FormDataState, { 
-                    required: inputAttribute.required ? "This field is required" : false,
-                    validate: inputAttribute.validation // You can still use your functions!
-                  })}
-                
-                /> */}
-
                 <input
                 className='w-full indent-2 text-[#2C2C2C] placeholder:text-[#C4C4C4] bg-transparent outline-none'
                 type={inputAttribute.type}
@@ -496,10 +435,8 @@ function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: Fo
                 {...register(inputAttribute.name as keyof FormDataState, { 
                   required: inputAttribute.required ? "This field is required" : false,
                   validate: (value) => {
-                    if (!inputAttribute.validation) return true; // No validation needed
+                    if (!inputAttribute.validation) return true;
                     const result = inputAttribute.validation(value || "");
-                    // If result is null (your valid state), return true (RHF valid state)
-                    // Otherwise return the error string.
                     return result === null ? true : result;
                   }
                 })}

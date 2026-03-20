@@ -7,6 +7,7 @@ import { gadgetsAndThingsProducts } from '../../../../../data/audience-view/gadg
 import { useCart } from '../../../../context/audience-view-context/CartContext.js';
 import Header from '../../../ui/audience-view/Header.js';
 import ShareModal from '../../../modals/ShareModal.js';
+import QuantitySelector from '../../../ui/audience-view/QuantitySelector.js';
 
 function ProductsDetails() {
   let params = useParams()  
@@ -80,63 +81,6 @@ function ProductsDetails() {
     }
   };
 
-//   interface productDetails {
-//     id: number;
-//     slug: string;
-//     title: string;
-//     images: string[];
-//     price: number;
-//     description: string;
-//     keySpecifications: [
-//         processor: string;
-//         display?: never;
-//         memory?: never;
-//         storage?: never;
-//         battery?: never;
-//         camera?: never;
-//         weight?: never;
-//         colorOptions?: never;
-//     } | {
-//         display: string;
-//         processor?: never;
-//         memory?: never;
-//         storage?: never;
-//         battery?: never;
-//         camera?: never;
-//         weight?: never;
-//         colorOptions?: never;
-//     } | {
-//         memory: string;
-//         processor?: never;
-//         display?: never;
-//         storage?: never;
-//         battery?: never;
-//         camera?: never;
-//         weight?: never;
-//         colorOptions?: never;
-//     } | {
-//         storage: string;
-//         processor?: never;
-//         display?: never;
-//         memory?: never;
-//         battery?: never;
-//         camera?: never;
-//         weight?: never;
-//         colorOptions?: never;
-  
-//     })[];
-//     safetyTips: string;
-//     dateReleased: string;
-//     displayName: string;
-// } | undefined
-
-  // const handleAddToCart = <T>(arg as GadgetsAndThingsProductsAlias[]) => {
-  //   // if (!productTotal?productDetails > 0) return;
-  //   // productDetails
-  //   // setCurrProduct(productDetails);
-  //   // setCartTotal((prevCartTotal) => prevCartTotal + productTotal);
-  //   addToCart(productDetails, productTotal, outfitSize, outfitColor, currProduct, discountAmount, newPrice)
-  // };
 
   return (
     <div className='relative p-4 space-y-1'>
@@ -168,11 +112,32 @@ function ProductsDetails() {
           {/* i have a get the dateReleased */}
           <p>4 months ago</p>
 
-          <section className='flex gap-x-4 mt-3 items-center'>
+          {/* <section className='flex gap-x-4 mt-3 items-center'>
             <button onClick={handleDecreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>-</button>
             <p>{productTotal}</p>
             <button onClick={handleIncreaseQtn} className='bg-[#F2F2F2] w-10 p-2 rounded-full'>+</button>
-          </section>
+          </section> */}
+
+          {/* <QuantitySelector 
+            onDecrease={handleDecreaseQtn}
+            onIncrease={handleIncreaseQtn}
+            isDisabled={isCurrProductAddedToCart}
+            quantity={productTotal}
+            price={productDetails?.price} 
+            variant='quantity'
+            minQtn={1}
+          /> */}
+
+          <QuantitySelector 
+            variant='quantity'
+            quantity={productTotal}
+            onIncrease={handleIncreaseQtn}
+            onDecrease={handleDecreaseQtn}
+            isDisabled={isCurrProductAddedToCart}
+            minQtn={1}
+            price={productDetails?.price} 
+        />
+                
 
           <p className='font-bold text-3xl'>{formatPrice(productDetails?.price)}</p>
 

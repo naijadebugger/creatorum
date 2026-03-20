@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import ShareButton from './ShareButton.js';
 
 interface HeaderProps {
-    headerTitle: string;   
+    headerTitle?: string;   
 }
 
 // const handleBackNavigation = () => {
