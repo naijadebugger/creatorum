@@ -1,7 +1,8 @@
 import { X, Link2, Mail, MessageSquareText, Facebook, Twitter, SquareTerminal, Image as ImageIcon, CircleCheck } from 'lucide-react';
-import { useShareModalContext } from '../../context/ShareModalContext.js';
+// import { useShareModalContext } from '../../context/ShareModalContext.js';
 // import { ToastContainer, toast } from 'react-toastify';
 import { ToastContainer, toast, Zoom } from 'react-toastify';
+import { useShareModal } from '../../store/global/useShareModalStore.js';
 
 interface ShareModalProps {
   // isOpen: boolean;
@@ -15,7 +16,10 @@ interface ShareModalProps {
 type ShareActionType = 'copyLink' | 'email' | 'messages' | 'whatsApp' | 'faceBook' | 'twitter' | 'embedCode' | 'saveImage';
 
 export default function ShareModal({ productImage, productTitle, url }: ShareModalProps) {
-  const  { isShareModalOpen, openShareModal, closeShareModal } = useShareModalContext()
+  // const  { isShareModalOpen, , closeShareModal } = useShareModalContext()
+
+  const isShareModalOpen = useShareModal((state) => state.isShareModalOpen);
+  const closeShareModal = useShareModal((state) => state.closeShareModal)
 
 //   const notifyCopyLinkStyling = {
 //   position: "bottom-center" as const, // Airbnb centers it over the modal

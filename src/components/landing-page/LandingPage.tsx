@@ -17,10 +17,10 @@ import ClarityOverGuesswork from '../../assets/landing-page/clarity-over-guesswo
 
 import Faqs from './Faqs.js'
 import StackedCarousel from '../ui/StackedCarousel.js'
-import Header from '../ui/Header.js'
+import LandingPageHeader from '../ui/LandingPageHeader.js'
 import Footer from '../ui/Footer.js'
 // import ScrollLinked from '../ui/ScrollLinked.js'
-import AnimatedFeatureCard from '../features/AnimatedFeatureCard.js'
+import AnimatedFeatureCard from '../AnimatedFeatureCard.js'
 import WaitList from '../ui/WaitList.js'
 import ValueComparisonStack from '../ui/ValueComparisonStack.js'
 import CreatorCatalog from '../ui/CreatorCatalog.js'
@@ -154,7 +154,7 @@ function LandingPage() {
 
   return (
     <>
-        <Header 
+        <LandingPageHeader 
             isScrolled={isScrolled} 
             scrollToHome={scrollToHome} 
             scrollToAboutUs={scrollToAboutUs}

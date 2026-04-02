@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
-import { useShareModalContext } from '../../../context/ShareModalContext.js';
+import { useShareModal } from '../../../store/global/useShareModalStore.js'
+// import { useShareModalContext } from '../../../context/ShareModalContext.js';
 
 function ShareButton() {
   // const [isShareModalActive, setIsShareModalActive] = useState<boolean>(false);
-  const { isShareModalOpen, openShareModal, closeShareModal } = useShareModalContext();
+  // const { isShareModalOpen, openShareModal, closeShareModal } = useShareModalContext();
+  const openShareModal = useShareModal((state) => state.openShareModal)
 
   const handleShareButton = () => {
     console.log("ShareButton clicked!")

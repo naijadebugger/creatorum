@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useTab } from '../../../context/audience-view-context/TabContext.js';
 import { useForm, type SubmitHandler } from "react-hook-form"
 import FormSuccessView from './FormSuccessView.js';
 
@@ -182,7 +181,6 @@ const validatePickupDestination = (value: string): string | null => {
 function Form({  activeProduct, isPickupDestinationVisible, isEmailVisible }: FormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const { activeTab } = useTab();
   // console.log("activeProduct", activeProduct) //activeProduct.btnText
 
     const {

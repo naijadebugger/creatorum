@@ -5,7 +5,7 @@ import { Outlet } from 'react-router-dom'
 // import { useSearch } from '../context/SearchContext'
 // import SearchBar from '../components/ui/SearchBar'
 import Footer from '../components/ui/Footer.js'
-import Header from '../components/ui/Header.js'
+import Header from '../components/ui/LandingPageHeader.js'
 
 
 function MainLayout() {
