@@ -1,121 +1,62 @@
-import React from 'react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
+import ShareButton from './audience-view/ShareButton.js';
+import { useThemeStore } from '../../store/global/useThemeStore.js';
 
 interface HeaderProps {
-  isScrolled: boolean;
-  // SHOULD PROBABLY HAVE ONE VARIABLE TO NAVIGATE TO Home, Faqs,...
-  // THEN AN IF OR SWITCH STATEMENT  TO HANDLE THIS ??
-  scrollToHome: () => void; // scrolls to Home
-  scrollToAboutUs: () => void;
-  scrollToBenefits: () => void;
-  scrollToFeatures: () => void;
-  scrollToFaqs: () => void; // scrolls to FAQs
-  // scrollToFeatures: () => void;
-  // scrollToAboutUs: () => void;
-  handleJoinWaitList: () => void;
+    headerTitle?: string;
+    isShareButtonVisible?:  boolean;
 }
 
-function Header({ scrollToHome, isScrolled, scrollToAboutUs, scrollToBenefits, scrollToFeatures, scrollToFaqs, handleJoinWaitList,  }: HeaderProps) {
-  const [isBurgerMenuActive, setIsBurgerMenuActive] = useState(false);
+function Header({ headerTitle, isShareButtonVisible }: HeaderProps) {
+    const theme = useThemeStore((state) => state.theme)
+    const toggleTheme = useThemeStore((state) => state.toggleTheme)
+    // const handleToggleTheme = () => toggleTheme();
 
-  const handleBurgerMenu = (): void => setIsBurgerMenuActive(!isBurgerMenuActive);
+    const navigate = useNavigate();
+    const handleBackNavigation = () => navigate(-1);
 
-  const handleMenuItemClick = (action: () => void) => {
-    action();
-    setIsBurgerMenuActive(false);
-  };
 
   return (
-    <nav className='flex fixed h-15 bg-[#A3A3A340] backdrop-blur-sm justify-between items-center border-b-[#F9FBFA] w-full top-0 p-2 z-50'>
-      <h1 className='text-[#2C2C2C] text-3xl font-semibold px-4'>
-        Creatorum
-      </h1>
+      <div className='flex w-full justify-between items-center px-6 py-4'>
+          <button onClick={handleBackNavigation} className='cursor-pointer'>
+          {/* back arrow icon  */}
+          <svg width="26" height="23" viewBox="0 0 26 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0.43934 9.98528C-0.146447 10.5711 -0.146447 11.5208 0.43934 12.1066L9.98528 21.6525C10.5711 22.2383 11.5208 22.2383 12.1066 21.6525C12.6924 21.0668 12.6924 20.117 12.1066 19.5312L3.62132 11.0459L12.1066 2.56066C12.6924 1.97487 12.6924 1.02513 12.1066 0.439339C11.5208 -0.146448 10.5711 -0.146448 9.98528 0.439339L0.43934 9.98528ZM24.5 12.5459H26V9.54594H24.5V11.0459V12.5459ZM1.5 11.0459V12.5459H24.5V11.0459V9.54594H1.5V11.0459Z" fill="#2C2C2C"/>
+          </svg>
+          </button>
 
-      <div className='grid place-items-end gap-y-1'>
-        <button onClick={handleBurgerMenu} className='px-4' aria-label="Toggle menu">
-          {isBurgerMenuActive ? (
-            <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path stroke='#2C2C2C' d="M7.66667 34.5C6.60812 34.5 5.75 33.6419 5.75 32.5833C5.75 31.5248 6.60812 30.6667 7.66667 30.6667H28.75C29.8085 30.6667 30.6667 31.5248 30.6667 32.5833C30.6667 33.6419 29.8085 34.5 28.75 34.5H7.66667ZM38.9083 31.2417C38.1674 31.9826 36.966 31.9826 36.225 31.2417L29.3975 24.4142C28.6165 23.6332 28.6165 22.3668 29.3975 21.5858L36.225 14.7583C36.966 14.0174 38.1674 14.0174 38.9083 14.7583C39.6493 15.4993 39.6493 16.7007 38.9083 17.4417L34.7642 21.5858C33.9832 22.3668 33.9832 23.6332 34.7642 24.4142L38.9083 28.5583C39.6493 29.2993 39.6493 30.5007 38.9083 31.2417ZM7.66667 24.9167C6.60812 24.9167 5.75 24.0585 5.75 23C5.75 21.9415 6.60812 21.0833 7.66667 21.0833H23C24.0585 21.0833 24.9167 21.9415 24.9167 23C24.9167 24.0585 24.0585 24.9167 23 24.9167H7.66667ZM7.66667 15.3333C6.60812 15.3333 5.75 14.4752 5.75 13.4167C5.75 12.3581 6.60812 11.5 7.66667 11.5H28.75C29.8085 11.5 30.6667 12.3581 30.6667 13.4167C30.6667 14.4752 29.8085 15.3333 28.75 15.3333H7.66667Z" fill="#1D1B20"/>
-            </svg>
-          ) : (
-            <svg width="34" height="34" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1.75 11.75H31.75M1.75 1.75H31.75M1.75 21.75H31.75" stroke="#2C2C2C" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          )}
-        </button>
+          <p className='text-3xl font-bold'>{headerTitle}</p>
 
-        {/* hamburger menu with slide-in animation */}
-        <div 
-          className={`fixed top-15 right-0 bg-[#F9FBFA] shadow-lg rounded-tl-3xl rounded-bl-3xl z-50 transition-transform duration-300 ease-in-out ${
-            isBurgerMenuActive ? 'translate-x-0' : 'translate-x-full'
-          }`}
-        >
-          <div className='flex flex-col items-start px-12 py-6 gap-y-4'>
-              <button 
-                onClick={() => handleMenuItemClick(scrollToHome)}
-                className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
-              >
-                Home
-              </button>
-              <button
-                // onClick={() => setIsBurgerMenuActive(false)}
-                onClick={() => handleMenuItemClick(scrollToFeatures)}
-                className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
-              >
-                Features
-              </button>
+          <div className='flex gap-x-3'>
+           {isShareButtonVisible && <ShareButton />}
 
-              <button
-                // onClick={() => setIsBurgerMenuActive(false)}
-                onClick={() => handleMenuItemClick(scrollToAboutUs)}
-
-                className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
-              >
-                About us
-              </button>
-
-              <button
-                // onClick={() => setIsBurgerMenuActive(false)}
-                onClick={() => handleMenuItemClick(scrollToBenefits)}
-
-                className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
-              >
-                Benefits
-              </button>
-
-            {/* </Link> */}
-
-              <button 
-                onClick={() => handleMenuItemClick(scrollToFaqs)}
-                className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg'
-              >
-                FAQ
-              </button>
-
-            <button 
-              className='text-[#2C2C2C] hover:text-[#1F7F5C] transition-colors font-medium text-lg whitespace-nowrap mt-2 border-t border-gray-200 pt-4 w-full text-left' 
-              onClick={() => handleMenuItemClick(handleJoinWaitList)}
-            //   onClick={() => window.open(
-            //   "https://docs.google.com/forms/d/e/1FAIpQLSeNM1y-A9PNc9pqfnu0HQq2zmjzvA0qisJqsmuGiy0bSLlxnA/viewform",
-            //   "_blank"
-            // )}
+            {/* toggle theme icon  */}
+           {/* <button 
+                className='cursor-pointer'
+                // onClick={toggleTheme()}
+                onClick={() => toggleTheme()}
             >
-              Join Waitlist
-            </button>
-          </div>
-        </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill={`${theme === 'light' ? '#000' : '#fff'}`} d="M12 21q-3.775 0-6.387-2.613T3 12q0-3.45 2.25-5.988T11 3.05q.325-.05.575.088t.4.362t.163.525t-.188.575q-.425.65-.638 1.375T11.1 7.5q0 2.25 1.575 3.825T16.5 12.9q.775 0 1.538-.225t1.362-.625q.275-.175.563-.162t.512.137q.25.125.388.375t.087.6q-.35 3.45-2.937 5.725T12 21" /></svg>
+           </button> */}
 
-        {/* Overlay when menu is open */}
-        {isBurgerMenuActive && (
-          <div 
-            className='fixed inset-0 bg-black/20 z-40'
-            onClick={handleBurgerMenu}
-          />
-        )}
+            {/* cart icon */}
+          <Link to={'/audience-view/gadgets-and-things/products/your-cart'}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_796_3023)">
+            <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6M10 21C10 21.5523 9.55228 22 9 22C8.44772 22 8 21.5523 8 21C8 20.4477 8.44772 20 9 20C9.55228 20 10 20.4477 10 21ZM21 21C21 21.5523 20.5523 22 20 22C19.4477 22 19 21.5523 19 21C19 20.4477 19.4477 20 20 20C20.5523 20 21 20.4477 21 21Z" stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_796_3023">
+            <rect width="24" height="24" fill="white"/>
+            </clipPath>
+            </defs>
+            </svg>
+          </Link>
+        </div>
       </div>
-    </nav>
-  );
+  )
 }
 
-export default Header;
+export default Header

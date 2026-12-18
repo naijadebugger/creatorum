@@ -1,22 +1,21 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-
-// import {RouterPro}
 import { RouterProvider } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext.js'
-// import router from './router' 
 import router from './router/index.jsx'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { useThemeStore } from './store/global/useThemeStore.js'
 
+const queryClient = new QueryClient() //initializing the query client;
 
 function App() {
-  const [count, setCount] = useState(0)
+  const theme = useThemeStore((state) => state.theme)
 
   return (
-    <ThemeProvider>
-      <RouterProvider router ={router} />
-    </ThemeProvider>
+   <div className={theme === 'light' ? 'bg-white text-black' : 'bg-gray-900 text-white'}>
+      <QueryClientProvider client={queryClient}>
+          <RouterProvider router ={router} />
+      </QueryClientProvider>
+   </div>
   )
 }
 

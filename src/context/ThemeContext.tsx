@@ -1,9 +1,17 @@
-import { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, type  ReactNode } from 'react';
 
-const ThemeContext = createContext();
+export type ThemeType = 'light' | 'dark';
 
-export function ThemeProvider({ children }) {
-    const [theme, setTheme] = useState('light');
+interface ThemeContextType {
+    theme: ThemeType;
+    toggleTheme: () => void;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+// export function ThemeProvider({ children }  ) {
+export const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [theme, setTheme] = useState<ThemeType>('light');
 
     const toggleTheme = () => setTheme(theme => (theme === "light" ? "dark" : "light"));
 
