@@ -9,8 +9,6 @@ import Home from "../pages/Home";
 import SignUp from "../pages/SignUp";
 import AudienceViewProductDetails from "../pages/AudienceView/components/AudienceViewProductDetails";
 // import 
-import Features from "../pages/Features";
-import Benefits from "../pages/Benefits";
 import UserProfile from "../pages/UserProfile";
 
 import AudienceView from '../pages/audience-view/AudienceView'
@@ -26,10 +24,7 @@ import AudienceViewCartPage from '../pages/audience-view/AudienceViewCartPage';
 import AudienceViewCheckoutPage from '../pages/audience-view/AudienceViewCheckoutPage'
 
 import CreatorView from '../pages/creator-view/CreatorView'
-import InsightPage from '../pages/creator-view/CreatorView'
 import ProfilePage from '../pages/creator-view/profile/CreatorProfilePage'
-import StorePage from '../pages/creator-view/StorePage'
-import WalletPage from '../pages/creator-view/WalletPage'
 
 const router = createBrowserRouter([
 
