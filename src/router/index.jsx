@@ -7,9 +7,6 @@ import CreatorLayout from '../layouts/CreatorLayout'
 import LandingPage from "../components/landing-page/LandingPage";
 import Home from "../pages/Home";
 import SignUp from "../pages/SignUp";
-import UserProfile from "../pages/UserProfile";
-// import AudienceView from '../pages/AudienceView/AudienceView'
-import AudienceView from '../pages/AudienceView/AudienceView'
 import AudienceViewProductDetails from "../pages/AudienceView/components/AudienceViewProductDetails";
 // import 
 import Features from "../pages/Features";
