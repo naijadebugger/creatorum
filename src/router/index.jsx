@@ -7,8 +7,8 @@ import CreatorLayout from '../layouts/CreatorLayout'
 import LandingPage from "../components/landing-page/LandingPage";
 import Home from "../pages/Home";
 import SignUp from "../pages/SignUp";
-import Features from "../pages/Features";
-import Benefits from "../pages/Benefits";
+import AudienceViewProductDetails from "../pages/AudienceView/components/AudienceViewProductDetails";
+// import 
 import UserProfile from "../pages/UserProfile";
 
 import AudienceView from '../pages/audience-view/AudienceView'
@@ -24,10 +24,7 @@ import AudienceViewCartPage from '../pages/audience-view/AudienceViewCartPage';
 import AudienceViewCheckoutPage from '../pages/audience-view/AudienceViewCheckoutPage'
 
 import CreatorView from '../pages/creator-view/CreatorView'
-import InsightPage from '../pages/creator-view/CreatorView'
 import ProfilePage from '../pages/creator-view/profile/CreatorProfilePage'
-import StorePage from '../pages/creator-view/StorePage'
-import WalletPage from '../pages/creator-view/WalletPage'
 
 const router = createBrowserRouter([
 
@@ -36,11 +33,12 @@ const router = createBrowserRouter([
         element: <MainLayout />,
         children:[
             { index:true, element: <LandingPage /> },
+            { path: "products/:slug", element: <AudienceViewProductDetails/> },
+            // { index: true, element: <Home/> },
             { path: "home", element: <Home/> },
             { path: "sign-up", element: <SignUp/>},
             { path: "user-profile", element: <UserProfile/>},
-            { path: "features", element: <Features />},
-            { path: "benefits", element: <Benefits />},
+            { path: "audience-view", element: <AudienceView />},
         ]
     },
 
