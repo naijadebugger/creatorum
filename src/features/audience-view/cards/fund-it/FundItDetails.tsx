@@ -10,7 +10,6 @@ import QuantitySelector from '../../../../components/ui/audience-view/QuantitySe
 function FundItDetails() {
   let params = useParams();
   let productDetails = (gadgetsAndThingsFundIt as GadgetsAndThingsFundItAlias[]).find(item => item.slug === params.slug);
-  console.log("FundItDetails", productDetails)
 
   const [donationAmount, setDonationAmount] = useState(1000);
 
@@ -26,7 +25,7 @@ function FundItDetails() {
   const handleDecreaseQtn = () => {
     // if(donationAmount > 1 && !hasDonated){
     if (hasDonated) return console.log("user has already donated");
-      setDonationAmount(prev => prev - 1);
+      setDonationAmount((prev) => Math.max(1, prev - 1));
   }
   // };
   // const handleIncreaseQtn = () => setDonationAmount((prev) => prev + 1);
