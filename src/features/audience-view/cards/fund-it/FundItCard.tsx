@@ -1,72 +1,56 @@
-import React from 'react'
+import { Link } from 'react-router-dom'
 import { type GadgetsAndThingsFundItAlias } from '../../../../types/audience-view-types/fundIt.types.js'
-import { Link } from 'react-router-dom';
-import Button from '../../../../components/ui/audience-view/Button.js';
 
-function FundItCard({slug, title, subtitle, image, btnText, action}: GadgetsAndThingsFundItAlias) {
+const actionClassName =
+  'inline-flex items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#2d8a64] to-[#4ade80] px-6 py-1.5 text-xs font-semibold text-white shadow-lg shadow-emerald-200/50 transition-opacity hover:opacity-90'
 
-    const cardBtnStyling = 'bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap';
+function FundItCard({ slug, title, subtitle, image, btnText }: GadgetsAndThingsFundItAlias) {
+  const destination = `/audience-view/gadgets-and-things/fund-it/${slug}`
 
-  const renderContent = () => {
-
-  // Use a conditional or switch to check for the 'horizontal' layout cards
-  if (slug === "cleanup-of-gulf-of-guinea") {
+  if (slug === 'cleanup-of-gulf-of-guinea') {
     return (
-      <div className="flex items-center gap-x-4 shadow-sm rounded-3xl p-3 bg-white border border-gray-100 overflow-hidden">
-        {image && (
-          <img 
-            src={image} 
-            alt={title} 
-            className='w-28 h-28 object-cover rounded-2xl shrink-0' 
-          />
-        )}
-        <div className='flex-1 flex flex-col gap-y-2'>
-          <p className='font-bold text-sm leading-tight'>{title}</p>
-          {subtitle && <p className='text-[10px] text-gray-500 line-clamp-2'>{subtitle}</p>}
-          {/* <button className={`${cardBtnStyling} w-fit px-6 text-xs mt-1`}>
-            {btnText}
-          </button> */}
-          <Button 
-            btnTitle={btnText}
-            customBtnStyling='w-fit px-6 text-xs mt-1'
-          />
+      <Link
+        to={destination}
+        aria-label={`${btnText}: ${title}`}
+        className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F7F5C]"
+      >
+        <div className="flex items-center gap-x-4 overflow-hidden rounded-3xl border border-gray-100 bg-white p-3 shadow-sm transition-shadow group-hover:shadow-md">
+          {image && (
+            <img
+              src={image}
+              alt=""
+              className="h-28 w-28 shrink-0 rounded-2xl object-cover"
+              loading="lazy"
+            />
+          )}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-y-2">
+            <p className="text-sm font-bold leading-tight text-gray-900">{title}</p>
+            {subtitle && <p className="line-clamp-2 text-[10px] text-gray-500">{subtitle}</p>}
+            <span className={`${actionClassName} mt-1`}>{btnText}</span>
+          </div>
         </div>
-      </div>
-    );
+      </Link>
+    )
   }
 
-  // Default Card
   return (
-    <div className="bg-white flex flex-col p-2 rounded-2xl border border-gray-100 shadow-sm h-full">
-      <div className='bg-gray-50 h-32 rounded-xl mb-2 overflow-hidden'>
-        <img src={image} alt={title} className='w-full h-full object-cover' />
-      </div>
-      <div className="flex flex-col flex-1 justify-between gap-y-2 p-1">
-        <div>
-          <p className='font-bold text-[13px] leading-tight line-clamp-2'>{title}</p>
-          {subtitle && <p className='text-[10px] text-gray-400 line-clamp-2 mt-1'>{subtitle}</p>}
+    <Link
+      to={destination}
+      aria-label={`${btnText}: ${title}`}
+      className="group block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1F7F5C]"
+    >
+      <div className="flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-2 shadow-sm transition-shadow group-hover:shadow-md">
+        <div className="mb-2 h-32 overflow-hidden rounded-xl bg-gray-50">
+          <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />
         </div>
-        {/* <button className={`${cardBtnStyling} w-full text-xs py-2`}>
-          {btnText}
-        </button> */}
-        <Button
-          btnTitle={btnText}
-          // customBtnStyling='w-full text-xs py-2'
-          // bg-gradient-to-r from-[#2d8a64] to-[#4ade80] text-white font-semibold py-1.5 px-10 rounded-full shadow-lg shadow-emerald-200/50 hover:opacity-90 transition-opacity text-nowrap
-          customBtnStyling='!w-full !text-xs !py-2'
-        />
+        <div className="flex flex-1 flex-col justify-between gap-y-2 p-1">
+          <div>
+            <p className="line-clamp-2 text-[13px] font-bold leading-tight text-gray-900">{title}</p>
+            {subtitle && <p className="mt-1 line-clamp-2 text-[10px] text-gray-500">{subtitle}</p>}
+          </div>
+          <span className={`${actionClassName} w-full py-2`}>{btnText}</span>
+        </div>
       </div>
-    </div>
-  );
-        }
-    // }
-
-
-
-  return (
-    // <Link to={`/audience-view/gadgets-and-things/fund-it/${slug}`}>{renderContent()}</Link>
-    <Link to={`/audience-view/gadgets-and-things/fund-it/${slug}`}>
-        {renderContent()}
     </Link>
   )
 }

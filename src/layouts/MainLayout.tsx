@@ -1,40 +1,29 @@
-import React from 'react'
-// import { Outlet } from 'react-router'
-import { Outlet, Link } from 'react-router-dom'
-// import Navbar from '../components/ui/Navbar'
-// import { useSearch } from '../context/SearchContext'
-// import SearchBar from '../components/ui/SearchBar'
-import Footer from '../components/ui/Footer.js'
-import Header from '../components/ui/LandingPageHeader.js'
-
+import { Link, Outlet } from 'react-router-dom'
 
 function MainLayout() {
-  // const { setQuery, searchResults, isSearching } = useSearch();
-//   const { isSearching } = useSearch();
-
-      
   return (
-    <div className="flex w-full flex-col min-h-screen">
-      {/* <Header /> */}
-      {/* <Navbar /> */}
-      {/* {isSearching && <SearchOverlay />}       */}
-      {/* <main className='w-full'> */}
+    <div className="flex min-h-screen w-full flex-col">
       <Outlet />
-      {/* </main> */}
-      {/* <Footer /> */}
 
-      <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#1A1A1A]/90 px-4 py-2.5 text-sm font-semibold text-[#F9FBFA] shadow-lg backdrop-blur-md">
-        <Link to="/audience-view" className="rounded-full bg-[#38E5A6] px-4 py-1.5 text-[#1A4C3A] transition-transform hover:scale-105">
-          Explore Storefront & Fund It
+      <nav
+        aria-label="Quick navigation"
+        className="fixed bottom-3 right-3 z-50 flex max-w-[calc(100vw-1.5rem)] items-center gap-1 rounded-full bg-[#1A1A1A]/90 px-2 py-2 text-sm font-semibold text-[#F9FBFA] shadow-lg backdrop-blur-md sm:bottom-5 sm:right-5 sm:gap-2 sm:px-4 sm:py-2.5"
+      >
+        <Link
+          to="/audience-view"
+          className="whitespace-nowrap rounded-full bg-[#38E5A6] px-3 py-1.5 text-xs text-[#1A4C3A] transition-transform hover:scale-105 sm:px-4 sm:text-sm"
+        >
+          Explore Storefront
         </Link>
-        <Link to="/creator" className="px-3 py-1.5 text-[#F9FBFA] transition-opacity hover:opacity-80">
+        <Link
+          to="/creator/profile"
+          className="whitespace-nowrap px-3 py-1.5 text-xs text-[#F9FBFA] transition-opacity hover:opacity-80 sm:px-4 sm:text-sm"
+        >
           Creator View
         </Link>
-      </div>
+      </nav>
     </div>
   )
 }
-// every page should be rendered in MainLayout
-// every page should be rendered in outlet
 
 export default MainLayout
